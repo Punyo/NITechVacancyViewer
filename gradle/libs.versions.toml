@@ -77,6 +77,5 @@ google-android-gms-oss-licenses-plugin = { id = "com.google.android.gms.oss-lice
 google-devtools-ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 jlleitschuh-gradle-ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlint" }
 nitech-android-application = { id = "nitech.android.application" }
-nitech-android-application-compose = { id = "nitech.android.application.compose" }
 nitech-hilt = { id = "nitech.hilt" }
 nitech-android-room = { id = "nitech.android.room" }
