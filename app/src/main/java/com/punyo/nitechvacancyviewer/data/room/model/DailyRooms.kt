@@ -4,7 +4,7 @@ import com.punyo.nitechvacancyviewer.application.CommonDateTimeFormater
 import java.time.LocalDate
 import java.time.LocalDateTime
 
-data class RoomsDataModel(
+data class DailyRooms(
     val rooms: Array<Room>,
     val date: LocalDate,
 ) {
@@ -12,7 +12,7 @@ data class RoomsDataModel(
         if (this === other) return true
         if (javaClass != other?.javaClass) return false
 
-        other as RoomsDataModel
+        other as DailyRooms
 
         return rooms.contentEquals(other.rooms)
     }

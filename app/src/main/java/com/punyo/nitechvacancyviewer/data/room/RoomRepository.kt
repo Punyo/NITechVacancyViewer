@@ -1,6 +1,6 @@
 package com.punyo.nitechvacancyviewer.data.room
 
-import com.punyo.nitechvacancyviewer.data.room.model.RoomsDataModel
+import com.punyo.nitechvacancyviewer.data.room.model.DailyRooms
 import java.time.LocalDate
 
 interface RoomRepository {
@@ -13,7 +13,7 @@ interface RoomRepository {
         date: LocalDate,
     )
 
-    suspend fun getTodayRoomsData(): RoomsDataModel?
+    suspend fun getTodayRoomsData(): DailyRooms?
 
     suspend fun clearDB()
 }
