@@ -87,7 +87,19 @@ fun MainNavigation(
                 })
             }
             composable(ScreenDestinations.Main.name) {
-                MainScreen(navHostController = navController)
+                MainScreen(
+                    navHostController = navController,
+                    onNavigateToRoomVacancy = { buildingName, rooms ->
+                        navController.navigate(
+                            roomVacancyScreenRoute(buildingName, GsonInstance.gson.toJson(rooms)),
+                        )
+                    },
+                    onNavigateToReservationTable = { room ->
+                        navController.navigate(
+                            reservationTableScreenRoute(GsonInstance.gson.toJson(room)),
+                        )
+                    },
+                )
             }
             composable(
                 route = ROOM_VACANCY_SCREEN_ROUTE,

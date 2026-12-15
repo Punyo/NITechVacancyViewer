@@ -27,6 +27,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.punyo.nitechvacancyviewer.R
+import com.punyo.nitechvacancyviewer.data.room.model.Room
 import com.punyo.nitechvacancyviewer.theme.AppTheme
 import com.punyo.nitechvacancyviewer.ui.buildingvacancy.BuildingVacancyScreen
 import com.punyo.nitechvacancyviewer.ui.component.LoadingProgressIndicatorComponent
@@ -39,6 +40,8 @@ import kotlinx.coroutines.delay
 fun MainScreen(
     modifier: Modifier = Modifier,
     navHostController: NavHostController,
+    onNavigateToRoomVacancy: (buildingName: String, rooms: Array<Room>) -> Unit,
+    onNavigateToReservationTable: (room: Room) -> Unit,
     mainScreenViewModel: MainScreenViewModel = hiltViewModel(),
 ) {
     val currentState by mainScreenViewModel.uiState.collectAsStateWithLifecycle()
@@ -88,7 +91,7 @@ fun MainScreen(
                 0 ->
                     BuildingVacancyScreen(
                         modifier = modifier.padding(innerPadding),
-                        navHostController = navHostController,
+                        onNavigateToRoomVacancy = onNavigateToRoomVacancy,
                         onRefreshVacancy = { mainScreenViewModel.onRefreshVacancy(pullToRefreshDelay) },
                         isRefreshVacancy = currentState.isRefreshVacancy,
                         lastVacancyRefreshTimeString = mainScreenViewModel.getLastUpdateTimeString(),
@@ -98,8 +101,8 @@ fun MainScreen(
                 1 ->
                     RoomReservationScreen(
                         modifier = modifier.padding(innerPadding),
-                        navHostController = navHostController,
                         roomsData = currentState.roomsData!!,
+                        onNavigateToReservationTable = onNavigateToReservationTable,
                     )
 
                 2 ->
@@ -138,7 +141,11 @@ fun MainScreenAppBar(
 @Composable
 fun LightModePreview() {
     AppTheme {
-        MainScreen(navHostController = NavHostController(LocalContext.current))
+        MainScreen(
+            navHostController = NavHostController(LocalContext.current),
+            onNavigateToRoomVacancy = { _, _ -> },
+            onNavigateToReservationTable = {},
+        )
     }
 }
 
@@ -146,6 +153,10 @@ fun LightModePreview() {
 @Composable
 fun DarkModePreview() {
     AppTheme {
-        MainScreen(navHostController = NavHostController(LocalContext.current))
+        MainScreen(
+            navHostController = NavHostController(LocalContext.current),
+            onNavigateToRoomVacancy = { _, _ -> },
+            onNavigateToReservationTable = {},
+        )
     }
 }

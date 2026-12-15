@@ -31,9 +31,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.NavHostController
 import com.punyo.nitechvacancyviewer.R
-import com.punyo.nitechvacancyviewer.application.GsonInstance
 import com.punyo.nitechvacancyviewer.data.room.model.Room
 import com.punyo.nitechvacancyviewer.data.room.model.vacantCountAt
 import com.punyo.nitechvacancyviewer.ui.component.LastUpdateTimeTextComponent
@@ -45,7 +43,7 @@ import java.time.LocalDateTime
 @Composable
 fun BuildingVacancyScreen(
     modifier: Modifier = Modifier,
-    navHostController: NavHostController,
+    onNavigateToRoomVacancy: (buildingName: String, rooms: Array<Room>) -> Unit,
     onRefreshVacancy: () -> Unit,
     isRefreshVacancy: Boolean,
     lastVacancyRefreshTimeString: String,
@@ -54,11 +52,6 @@ fun BuildingVacancyScreen(
 ) {
     val context = LocalContext.current
     val currentState by viewModel.uiState.collectAsStateWithLifecycle()
-    val navigationRoute = stringResource(id = R.string.UI_NAVHOST_COMPOSABLE_ROOMVACANCYSCREEN)
-    val navigationRouteParam1 =
-        stringResource(id = R.string.UI_NAVHOST_COMPOSABLE_ROOMVACANCYSCREEN_PARAMETER1)
-    val navigationRoteParam2 =
-        stringResource(id = R.string.UI_NAVHOST_COMPOSABLE_ROOMVACANCYSCREEN_PARAMETER2)
     val pullToRefreshState = rememberPullToRefreshState()
     LaunchedEffect(key1 = Unit) {
         viewModel.loadBuildings()
@@ -105,15 +98,9 @@ fun BuildingVacancyScreen(
                         numberOfVacantRooms = numberOfVacantRooms,
                         numberOfRooms = buildingData.buildingRoomDisplayNames.size.toUInt(),
                         onClick = {
-                            navHostController.navigate(
-                                navigationRoute
-                                    .replace(
-                                        "{$navigationRouteParam1}",
-                                        context.getString(buildingNameIdentifier),
-                                    ).replace(
-                                        "{$navigationRoteParam2}",
-                                        GsonInstance.gson.toJson(registeredRoomsData),
-                                    ),
+                            onNavigateToRoomVacancy(
+                                context.getString(buildingNameIdentifier),
+                                registeredRoomsData,
                             )
                         },
                     )
