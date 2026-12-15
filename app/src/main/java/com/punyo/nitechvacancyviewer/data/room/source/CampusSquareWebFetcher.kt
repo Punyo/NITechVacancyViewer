@@ -2,6 +2,8 @@ package com.punyo.nitechvacancyviewer.data.room.source
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.os.Handler
+import android.os.Looper
 import android.view.View
 import android.webkit.CookieManager
 import android.webkit.JavascriptInterface
@@ -47,6 +49,9 @@ constructor(
     @ApplicationContext private val context: Context,
     private val authSession: AuthSession,
 ) {
+    // WebViewはウィンドウに載せないため、View#postは載るまで実行されない。メインスレッドへの投入にはHandlerを使う
+    private val mainHandler = Handler(Looper.getMainLooper())
+
     @SuppressLint("SetJavaScriptEnabled")
     suspend fun fetchRoomsHtml(): String =
         withContext(Dispatchers.Main) {
@@ -58,7 +63,7 @@ constructor(
 
                 fun finish(result: () -> Unit) {
                     if (finished.compareAndSet(false, true)) {
-                        webView.post {
+                        mainHandler.post {
                             webView.stopLoading()
                             webView.destroy()
                         }
@@ -76,7 +81,7 @@ constructor(
 
                 continuation.invokeOnCancellation {
                     if (finished.compareAndSet(false, true)) {
-                        webView.post {
+                        mainHandler.post {
                             webView.stopLoading()
                             webView.destroy()
                         }
@@ -151,13 +156,13 @@ constructor(
                                 if (matchResult == null) {
                                     // 「週表示」のアンカーが見つからない＝もうすでに週表示になっている
                                     // HTMLをコールバック
-                                    post {
+                                    mainHandler.post {
                                         loadUrl("javascript:window.callback.callbackHTML(document.documentElement.outerHTML);")
                                     }
                                 } else {
                                     // 「週表示」のアンカーが見つかった＝週表示に変更する
                                     val url = BASE_URL + matchResult.groupValues[1]
-                                    post {
+                                    mainHandler.post {
                                         loadUrl(Jsoup.parse(url).text())
                                     }
                                 }
