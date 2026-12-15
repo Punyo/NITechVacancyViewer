@@ -29,7 +29,7 @@ constructor(
     fun signOut() {
         viewModelScope.launch {
             authRepository.signOutAndClearSavedCredentials(applicationContext)
-            roomRepository.clearDB(applicationContext)
+            roomRepository.clearDB()
         }
     }
 

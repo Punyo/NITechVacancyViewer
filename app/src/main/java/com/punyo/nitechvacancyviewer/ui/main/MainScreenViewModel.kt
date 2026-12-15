@@ -41,7 +41,7 @@ constructor(
 
     fun updateVacancy() {
         viewModelScope.launch(Dispatchers.IO) {
-            val roomsData = roomRepository.getTodayRoomsData(applicationContext)
+            val roomsData = roomRepository.getTodayRoomsData()
             if (roomsData != null) {
                 state.value =
                     state.value.copy(

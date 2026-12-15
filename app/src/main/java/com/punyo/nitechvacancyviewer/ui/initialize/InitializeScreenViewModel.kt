@@ -41,7 +41,7 @@ constructor(
     private fun tryToLoadSavedRoomsData() {
         viewModelScope.launch(Dispatchers.IO) {
             val date = LocalDate.now()
-            if (roomRepository.isRoomsDataExist(applicationContext, date)) {
+            if (roomRepository.isRoomsDataExist(date)) {
                 state.value = state.value.copy(loadedRoomsDataFromDB = true)
             } else {
                 state.value = state.value.copy(loadedRoomsDataFromDB = false)
@@ -74,7 +74,7 @@ constructor(
         viewModelScope.launch {
             val date = LocalDate.now()
             runCatching {
-                roomRepository.saveToDBFromHTML(applicationContext, html, date)
+                roomRepository.saveToDBFromHTML(html, date)
             }.onSuccess {
                 state.value = state.value.copy(loadedRoomsDataFromCampusSquare = true)
             }.onFailure {
