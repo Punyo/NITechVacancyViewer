@@ -5,8 +5,8 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.punyo.nitechvacancyviewer.application.enums.AuthResultStatus
-import com.punyo.nitechvacancyviewer.data.auth.AuthRepositoryImpl
-import com.punyo.nitechvacancyviewer.data.room.RoomRepositoryImpl
+import com.punyo.nitechvacancyviewer.data.auth.AuthRepository
+import com.punyo.nitechvacancyviewer.data.room.RoomRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -21,8 +21,8 @@ class InitializeScreenViewModel
 @Inject
 constructor(
     private val applicationContext: Context,
-    private val roomRepository: RoomRepositoryImpl,
-    private val authRepository: AuthRepositoryImpl,
+    private val roomRepository: RoomRepository,
+    private val authRepository: AuthRepository,
 ) : ViewModel() {
     private val state = MutableStateFlow(InitializeScreenUiState())
     val uiState: StateFlow<InitializeScreenUiState> = state.asStateFlow()
