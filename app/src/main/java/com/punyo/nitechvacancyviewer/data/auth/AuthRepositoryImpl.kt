@@ -23,7 +23,7 @@ constructor(
 ) : AuthRepository {
     private var currentUserName: String? = null
     private var currentPassword: String? = null
-    var currentToken: String? = null
+    override var currentToken: String? = null
         private set
 
     override suspend fun signInWithSavedCredentials(context: Context): AuthResultStatus {
