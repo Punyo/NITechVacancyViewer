@@ -1,6 +1,5 @@
 package com.punyo.nitechvacancyviewer.ui.initialize
 
-import android.content.Context
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -20,7 +19,6 @@ import javax.inject.Inject
 class InitializeScreenViewModel
 @Inject
 constructor(
-    private val applicationContext: Context,
     private val roomRepository: RoomRepository,
     private val authRepository: AuthRepository,
 ) : ViewModel() {

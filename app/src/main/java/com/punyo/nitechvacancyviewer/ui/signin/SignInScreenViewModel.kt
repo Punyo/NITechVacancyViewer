@@ -1,6 +1,5 @@
 package com.punyo.nitechvacancyviewer.ui.signin
 
-import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.punyo.nitechvacancyviewer.application.enums.AuthResultStatus
@@ -17,7 +16,6 @@ import javax.inject.Inject
 class SignInScreenViewModel
 @Inject
 constructor(
-    private val applicationContext: Context,
     private val roomRepository: RoomRepository,
     private val authRepository: AuthRepository,
 ) : ViewModel() {

@@ -1,6 +1,5 @@
 package com.punyo.nitechvacancyviewer.ui.main
 
-import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.punyo.nitechvacancyviewer.application.CommonDateTimeFormater
@@ -20,7 +19,6 @@ import javax.inject.Inject
 class MainScreenViewModel
 @Inject
 constructor(
-    private val applicationContext: Context,
     private val roomRepository: RoomRepository,
 ) : ViewModel() {
     private val state = MutableStateFlow(MainScreenUiState())
