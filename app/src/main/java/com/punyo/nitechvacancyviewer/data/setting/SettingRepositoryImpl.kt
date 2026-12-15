@@ -1,6 +1,5 @@
 package com.punyo.nitechvacancyviewer.data.setting
 
-import android.content.Context
 import com.punyo.nitechvacancyviewer.data.setting.model.ThemeSettings
 import com.punyo.nitechvacancyviewer.data.setting.source.SettingLocalDataSource
 import kotlinx.coroutines.flow.Flow
@@ -11,14 +10,13 @@ import javax.inject.Singleton
 class SettingRepositoryImpl
 @Inject
 constructor(
-    private val applicationContext: Context,
     private val settingLocalDataSource: SettingLocalDataSource,
 ) : SettingRepository {
     override val themeSettings: Flow<ThemeSettings> by lazy {
-        settingLocalDataSource.loadThemeSetting(applicationContext)
+        settingLocalDataSource.loadThemeSetting()
     }
 
     override suspend fun saveThemeSetting(themeSettings: ThemeSettings) {
-        settingLocalDataSource.saveThemeSetting(applicationContext, themeSettings)
+        settingLocalDataSource.saveThemeSetting(themeSettings)
     }
 }
