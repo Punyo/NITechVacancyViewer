@@ -9,7 +9,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import com.punyo.nitechvacancyviewer.R
 import com.punyo.nitechvacancyviewer.application.GsonInstance
@@ -20,7 +19,6 @@ fun RoomReservationScreen(
     modifier: Modifier = Modifier,
     roomsData: Array<Room>,
     navHostController: NavHostController,
-    roomReservationViewModel: RoomReservationViewModel = viewModel(),
 ) {
     val navigationRoute = stringResource(R.string.UI_NAVHOST_COMPOSABLE_RESERVATIONTABLESCREEN)
     val navigationParam1 =
