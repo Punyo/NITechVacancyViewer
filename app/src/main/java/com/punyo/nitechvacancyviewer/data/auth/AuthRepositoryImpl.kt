@@ -1,7 +1,6 @@
 package com.punyo.nitechvacancyviewer.data.auth
 
 import android.util.Log
-import androidx.datastore.core.IOException
 import com.punyo.nitechvacancyviewer.application.enums.AuthResultStatus
 import com.punyo.nitechvacancyviewer.data.auth.model.UserCredentialsDataModel
 import com.punyo.nitechvacancyviewer.data.auth.source.AuthNetworkDataSource
@@ -9,6 +8,7 @@ import com.punyo.nitechvacancyviewer.data.auth.source.UserCredentialsLocalDataSo
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
+import java.io.IOException
 import java.security.AccessControlException
 import javax.inject.Inject
 import javax.inject.Singleton
