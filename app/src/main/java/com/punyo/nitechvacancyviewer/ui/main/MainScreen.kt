@@ -33,7 +33,6 @@ import com.punyo.nitechvacancyviewer.ui.buildingvacancy.BuildingVacancyScreen
 import com.punyo.nitechvacancyviewer.ui.component.LoadingProgressIndicatorComponent
 import com.punyo.nitechvacancyviewer.ui.navigation.ScreenDestinations
 import com.punyo.nitechvacancyviewer.ui.roomreservation.RoomReservationScreen
-import com.punyo.nitechvacancyviewer.ui.setting.SettingScreen
 import kotlinx.coroutines.delay
 
 @Composable
@@ -42,6 +41,7 @@ fun MainScreen(
     navHostController: NavHostController,
     onNavigateToRoomVacancy: (buildingName: String, rooms: Array<Room>) -> Unit,
     onNavigateToReservationTable: (room: Room) -> Unit,
+    settingContent: @Composable (Modifier) -> Unit,
     mainScreenViewModel: MainScreenViewModel = hiltViewModel(),
 ) {
     val currentState by mainScreenViewModel.uiState.collectAsStateWithLifecycle()
@@ -105,11 +105,7 @@ fun MainScreen(
                         onNavigateToReservationTable = onNavigateToReservationTable,
                     )
 
-                2 ->
-                    SettingScreen(
-                        modifier = modifier.padding(innerPadding),
-                        navHostController = navHostController,
-                    )
+                2 -> settingContent(modifier.padding(innerPadding))
             }
         } else {
             LoadingProgressIndicatorComponent()
@@ -145,6 +141,7 @@ fun LightModePreview() {
             navHostController = NavHostController(LocalContext.current),
             onNavigateToRoomVacancy = { _, _ -> },
             onNavigateToReservationTable = {},
+            settingContent = {},
         )
     }
 }
@@ -157,6 +154,7 @@ fun DarkModePreview() {
             navHostController = NavHostController(LocalContext.current),
             onNavigateToRoomVacancy = { _, _ -> },
             onNavigateToReservationTable = {},
+            settingContent = {},
         )
     }
 }

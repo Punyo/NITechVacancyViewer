@@ -44,17 +44,15 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.core.net.toUri
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.navigation.NavHostController
 import com.google.android.gms.oss.licenses.OssLicensesMenuActivity
 import com.punyo.nitechvacancyviewer.R
 import com.punyo.nitechvacancyviewer.data.setting.model.ThemeSettings
 import com.punyo.nitechvacancyviewer.theme.AppTheme
-import com.punyo.nitechvacancyviewer.ui.navigation.ScreenDestinations
 
 @Composable
 fun SettingScreen(
     modifier: Modifier = Modifier,
-    navHostController: NavHostController,
+    onSignedOut: () -> Unit,
     settingsComponentViewModel: SettingsComponentViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
@@ -161,7 +159,7 @@ fun SettingScreen(
             icon = Icons.Outlined.Person,
             onClick = {
                 settingsComponentViewModel.signOut()
-                navHostController.navigate(ScreenDestinations.SignIn.name)
+                onSignedOut()
             },
         )
     }
@@ -334,7 +332,7 @@ private fun ThemePickerRadioButtonComponent(
 fun SettingsComponentPreview() {
     AppTheme {
         SettingScreen(
-            navHostController = NavHostController(LocalContext.current),
+            onSignedOut = {},
         )
     }
 }

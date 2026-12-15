@@ -21,6 +21,7 @@ import com.punyo.nitechvacancyviewer.ui.component.ReservationTableScreen
 import com.punyo.nitechvacancyviewer.ui.initialize.InitializeScreen
 import com.punyo.nitechvacancyviewer.ui.main.MainScreen
 import com.punyo.nitechvacancyviewer.ui.roomvacancy.RoomVacancyScreen
+import com.punyo.nitechvacancyviewer.ui.setting.SettingScreen
 import com.punyo.nitechvacancyviewer.ui.signin.SignInScreen
 
 const val ROOM_VACANCY_SCREEN_ROUTE = "RoomVacancyScreen/{buildingName}/{roomsData}"
@@ -97,6 +98,14 @@ fun MainNavigation(
                     onNavigateToReservationTable = { room ->
                         navController.navigate(
                             reservationTableScreenRoute(GsonInstance.gson.toJson(room)),
+                        )
+                    },
+                    settingContent = { modifier ->
+                        SettingScreen(
+                            modifier,
+                            onSignedOut = {
+                                navController.navigate(ScreenDestinations.SignIn.name)
+                            },
                         )
                     },
                 )
