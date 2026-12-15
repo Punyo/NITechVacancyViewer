@@ -1,14 +1,9 @@
 package com.punyo.nitechvacancyviewer.ui.roomreservation
 
 import androidx.lifecycle.ViewModel
+import com.punyo.nitechvacancyviewer.data.room.model.NextEventResult
 import com.punyo.nitechvacancyviewer.data.room.model.Room
 import java.time.LocalDateTime
-
-sealed class NextEventResult {
-    data class Known(val minutes: Int) : NextEventResult()
-    object Unknown : NextEventResult()
-    object None : NextEventResult()
-}
 
 class RoomReservationViewModel : ViewModel() {
     fun getMinutesUntilNextEvent(room: Room): NextEventResult {
