@@ -5,7 +5,9 @@ import com.punyo.nitechvacancyviewer.data.room.model.RoomsDataModel
 import com.punyo.nitechvacancyviewer.data.room.source.RoomLocalDataSource
 import java.time.LocalDate
 import javax.inject.Inject
+import javax.inject.Singleton
 
+@Singleton
 class RoomRepositoryImpl
 @Inject
 constructor(

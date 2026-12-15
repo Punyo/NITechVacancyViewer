@@ -4,7 +4,9 @@ import com.punyo.nitechvacancyviewer.data.building.model.Building
 import com.punyo.nitechvacancyviewer.data.building.source.BuildingLocalDataSource
 import java.io.InputStream
 import javax.inject.Inject
+import javax.inject.Singleton
 
+@Singleton
 class BuildingRepositoryImpl
 @Inject
 constructor(

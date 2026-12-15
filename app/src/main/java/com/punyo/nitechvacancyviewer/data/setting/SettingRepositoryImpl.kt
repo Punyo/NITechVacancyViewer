@@ -5,7 +5,9 @@ import com.punyo.nitechvacancyviewer.data.setting.model.ThemeSettings
 import com.punyo.nitechvacancyviewer.data.setting.source.SettingLocalDataSource
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
+import javax.inject.Singleton
 
+@Singleton
 class SettingRepositoryImpl
 @Inject
 constructor(
