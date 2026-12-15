@@ -1,6 +1,5 @@
 package com.punyo.nitechvacancyviewer.data.auth
 
-import android.content.Context
 import com.punyo.nitechvacancyviewer.application.enums.AuthResultStatus
 
 interface AuthRepository {
@@ -10,13 +9,12 @@ interface AuthRepository {
      */
     val currentToken: String?
 
-    suspend fun signInWithSavedCredentials(context: Context): AuthResultStatus
+    suspend fun signInWithSavedCredentials(): AuthResultStatus
 
     suspend fun signIn(
-        context: Context,
         userName: String,
         password: String,
     ): AuthResultStatus
 
-    suspend fun signOutAndClearSavedCredentials(context: Context)
+    suspend fun signOutAndClearSavedCredentials()
 }
