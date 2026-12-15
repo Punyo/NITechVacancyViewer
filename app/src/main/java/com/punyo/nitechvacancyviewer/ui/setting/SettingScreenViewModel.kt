@@ -1,6 +1,5 @@
 package com.punyo.nitechvacancyviewer.ui.setting
 
-import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.punyo.nitechvacancyviewer.data.auth.AuthRepository
@@ -18,7 +17,6 @@ import javax.inject.Inject
 class SettingsComponentViewModel
 @Inject
 constructor(
-    private val applicationContext: Context,
     private val authRepository: AuthRepository,
     private val roomRepository: RoomRepository,
     private val settingRepository: SettingRepository,
