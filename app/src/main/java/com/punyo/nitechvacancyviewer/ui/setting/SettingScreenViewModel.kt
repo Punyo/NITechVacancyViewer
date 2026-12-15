@@ -4,7 +4,7 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.punyo.nitechvacancyviewer.data.auth.AuthRepository
-import com.punyo.nitechvacancyviewer.data.room.RoomRepositoryImpl
+import com.punyo.nitechvacancyviewer.data.room.RoomRepository
 import com.punyo.nitechvacancyviewer.data.setting.SettingRepository
 import com.punyo.nitechvacancyviewer.data.setting.model.ThemeSettings
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -20,7 +20,7 @@ class SettingsComponentViewModel
 constructor(
     private val applicationContext: Context,
     private val authRepository: AuthRepository,
-    private val roomRepository: RoomRepositoryImpl,
+    private val roomRepository: RoomRepository,
     private val settingRepository: SettingRepository,
 ) : ViewModel() {
     private val state = MutableStateFlow(SettingsComponentUiState())
