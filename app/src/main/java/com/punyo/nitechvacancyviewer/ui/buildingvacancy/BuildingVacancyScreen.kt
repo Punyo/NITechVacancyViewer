@@ -35,6 +35,7 @@ import androidx.navigation.NavHostController
 import com.punyo.nitechvacancyviewer.R
 import com.punyo.nitechvacancyviewer.application.GsonInstance
 import com.punyo.nitechvacancyviewer.data.room.model.Room
+import com.punyo.nitechvacancyviewer.data.room.model.vacantCountAt
 import com.punyo.nitechvacancyviewer.ui.component.LastUpdateTimeTextComponent
 import com.punyo.nitechvacancyviewer.ui.component.LoadingProgressIndicatorComponent
 import java.time.LocalDateTime
@@ -91,7 +92,7 @@ fun BuildingVacancyScreen(
                                 buildingData.buildingRoomDisplayNames.contains(room.roomDisplayName)
                             }.toTypedArray()
                     val numberOfVacantRooms =
-                        viewModel.getNumberOfVacantRoom(registeredRoomsData, LocalDateTime.now())
+                        registeredRoomsData.vacantCountAt(LocalDateTime.now())
                     BuildingsCard(
                         modifier = Modifier.padding(8.dp),
                         buildingName = buildingNameIdentifier,
