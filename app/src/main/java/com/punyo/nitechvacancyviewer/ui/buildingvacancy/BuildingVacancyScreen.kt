@@ -60,7 +60,7 @@ fun BuildingVacancyScreen(
         stringResource(id = R.string.UI_NAVHOST_COMPOSABLE_ROOMVACANCYSCREEN_PARAMETER2)
     val pullToRefreshState = rememberPullToRefreshState()
     LaunchedEffect(key1 = Unit) {
-        viewModel.loadBuildings(context.resources.openRawResource(R.raw.buildings))
+        viewModel.loadBuildings()
     }
     if (currentState.buildings != null) {
         val buildings = currentState.buildings!!

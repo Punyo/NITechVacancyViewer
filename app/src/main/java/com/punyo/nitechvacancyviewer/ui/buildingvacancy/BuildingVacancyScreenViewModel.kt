@@ -8,7 +8,6 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import java.io.InputStream
 import java.time.LocalDateTime
 import javax.inject.Inject
 
@@ -34,8 +33,8 @@ constructor(
             }.size
             .toUInt()
 
-    suspend fun loadBuildings(inputStream: InputStream) {
-        val buildings = buildingRepository.getBuildings(inputStream)
+    suspend fun loadBuildings() {
+        val buildings = buildingRepository.getBuildings()
         state.value = state.value.copy(buildings = buildings)
     }
 }
