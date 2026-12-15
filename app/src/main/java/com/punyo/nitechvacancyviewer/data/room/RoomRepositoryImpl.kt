@@ -12,12 +12,11 @@ class RoomRepositoryImpl
 constructor(
     private val roomLocalDatasource: RoomLocalDataSource,
 ) : RoomRepository {
-    companion object {
-        private var isDemoMode: Boolean = false
-    }
+    @Volatile
+    private var isDemoMode: Boolean = false
 
     override fun setDemoMode(isDemoMode: Boolean) {
-        RoomRepositoryImpl.isDemoMode = isDemoMode
+        this.isDemoMode = isDemoMode
     }
 
     override suspend fun isRoomsDataExist(date: LocalDate): Boolean =
