@@ -4,7 +4,7 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.punyo.nitechvacancyviewer.application.CommonDateTimeFormater
-import com.punyo.nitechvacancyviewer.data.room.RoomRepositoryImpl
+import com.punyo.nitechvacancyviewer.data.room.RoomRepository
 import com.punyo.nitechvacancyviewer.data.room.model.Room
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
@@ -21,7 +21,7 @@ class MainScreenViewModel
 @Inject
 constructor(
     private val applicationContext: Context,
-    private val roomRepository: RoomRepositoryImpl,
+    private val roomRepository: RoomRepository,
 ) : ViewModel() {
     private val state = MutableStateFlow(MainScreenUiState())
     val uiState: StateFlow<MainScreenUiState> = state.asStateFlow()
