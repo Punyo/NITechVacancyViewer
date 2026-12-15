@@ -19,26 +19,23 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.integerResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.NavHostController
 import com.punyo.nitechvacancyviewer.R
 import com.punyo.nitechvacancyviewer.data.room.model.Room
 import com.punyo.nitechvacancyviewer.theme.AppTheme
 import com.punyo.nitechvacancyviewer.ui.buildingvacancy.BuildingVacancyScreen
 import com.punyo.nitechvacancyviewer.ui.component.LoadingProgressIndicatorComponent
-import com.punyo.nitechvacancyviewer.ui.navigation.ScreenDestinations
 import com.punyo.nitechvacancyviewer.ui.roomreservation.RoomReservationScreen
 import kotlinx.coroutines.delay
 
 @Composable
 fun MainScreen(
     modifier: Modifier = Modifier,
-    navHostController: NavHostController,
+    onRequireInitialization: () -> Unit,
     onNavigateToRoomVacancy: (buildingName: String, rooms: Array<Room>) -> Unit,
     onNavigateToReservationTable: (room: Room) -> Unit,
     settingContent: @Composable (Modifier) -> Unit,
@@ -66,6 +63,11 @@ fun MainScreen(
         while (true) {
             mainScreenViewModel.updateVacancy()
             delay(vacancyUpdateInterval)
+        }
+    }
+    LaunchedEffect(key1 = currentState.isTodayRoomsDataNotFoundOnDB) {
+        if (currentState.isTodayRoomsDataNotFoundOnDB) {
+            onRequireInitialization()
         }
     }
     Scaffold(
@@ -110,9 +112,6 @@ fun MainScreen(
         } else {
             LoadingProgressIndicatorComponent()
         }
-        if (currentState.isTodayRoomsDataNotFoundOnDB) {
-            navHostController.navigate(ScreenDestinations.Initialize.name)
-        }
     }
 }
 
@@ -138,7 +137,7 @@ fun MainScreenAppBar(
 fun LightModePreview() {
     AppTheme {
         MainScreen(
-            navHostController = NavHostController(LocalContext.current),
+            onRequireInitialization = {},
             onNavigateToRoomVacancy = { _, _ -> },
             onNavigateToReservationTable = {},
             settingContent = {},
@@ -151,7 +150,7 @@ fun LightModePreview() {
 fun DarkModePreview() {
     AppTheme {
         MainScreen(
-            navHostController = NavHostController(LocalContext.current),
+            onRequireInitialization = {},
             onNavigateToRoomVacancy = { _, _ -> },
             onNavigateToReservationTable = {},
             settingContent = {},
