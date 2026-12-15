@@ -52,7 +52,7 @@ constructor(
     fun tryToSignInWithSavedCredentials() {
         if (authRepository.currentToken == null) {
             viewModelScope.launch {
-                val result = authRepository.signInWithSavedCredentials(applicationContext)
+                val result = authRepository.signInWithSavedCredentials()
                 if (result == AuthResultStatus.SUCCESS) {
                     state.value =
                         state.value.copy(signedInWithSavedCredentialsOrAlreadySignedIn = true)

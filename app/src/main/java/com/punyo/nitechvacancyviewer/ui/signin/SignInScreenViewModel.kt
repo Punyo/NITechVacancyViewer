@@ -37,7 +37,6 @@ constructor(
                 viewModelScope.launch {
                     val result =
                         authRepository.signIn(
-                            applicationContext,
                             state.value.userName,
                             state.value.password,
                         )

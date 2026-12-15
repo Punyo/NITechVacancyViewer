@@ -12,15 +12,23 @@ import com.google.crypto.tink.aead.AeadConfig
 import com.google.crypto.tink.integration.android.AndroidKeysetManager
 import com.google.crypto.tink.integration.android.AndroidKeystoreKmsClient
 import com.punyo.nitechvacancyviewer.data.auth.model.UserCredentialsDataModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.first
 import java.io.IOException
 import java.lang.Exception
 import java.security.GeneralSecurityException
 import java.security.ProviderException
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlin.io.encoding.Base64
 import kotlin.io.encoding.ExperimentalEncodingApi
 
-class UserCredentialsLocalDataSource {
+@Singleton
+class UserCredentialsLocalDataSource
+@Inject
+constructor(
+    @ApplicationContext private val context: Context,
+) {
     companion object {
         internal const val KEYSTORE_ALIAS = "UserCredentials"
         internal const val PREF_FILE_NAME = "credentials_preference"
@@ -34,7 +42,7 @@ class UserCredentialsLocalDataSource {
     private val Context.dataStore by preferencesDataStore(name = DATASTORE_NAME)
     private var aead: Aead? = null
 
-    suspend fun loadCredentials(context: Context): UserCredentialsDataModel? {
+    suspend fun loadCredentials(): UserCredentialsDataModel? {
         val dataStore: DataStore<Preferences> = context.dataStore
         val storedCredentials =
             try {
@@ -46,11 +54,11 @@ class UserCredentialsLocalDataSource {
                 return null
             }
         return try {
-            decryptCredentials(context, storedCredentials)
+            decryptCredentials(storedCredentials)
         } catch (e: Exception) {
             when {
                 isRecoverableKeysetFailure(e) -> {
-                    resetKeyset(context)
+                    resetKeyset()
                     null
                 }
 
@@ -59,20 +67,17 @@ class UserCredentialsLocalDataSource {
         }
     }
 
-    suspend fun saveCredentials(
-        context: Context,
-        userCredentials: UserCredentialsDataModel,
-    ) {
+    suspend fun saveCredentials(userCredentials: UserCredentialsDataModel) {
         val dataStore: DataStore<Preferences> = context.dataStore
         val encryptedCredentials =
             try {
-                encryptCredentials(context, userCredentials)
+                encryptCredentials(userCredentials)
             } catch (e: Exception) {
                 when {
                     isRecoverableKeysetFailure(e) -> {
                         // keyset が無い状態から作り直せば master key ごと再生成されるため、1 度だけ再試行する。
-                        resetKeyset(context)
-                        encryptCredentials(context, userCredentials)
+                        resetKeyset()
+                        encryptCredentials(userCredentials)
                     }
 
                     else -> throw e
@@ -84,7 +89,7 @@ class UserCredentialsLocalDataSource {
         }
     }
 
-    suspend fun clearCredentials(context: Context) {
+    suspend fun clearCredentials() {
         val dataStore: DataStore<Preferences> = context.dataStore
         dataStore.edit { preferences ->
             preferences.remove(usernamePreference)
@@ -105,7 +110,7 @@ class UserCredentialsLocalDataSource {
      * 端末移行等でmaster keyを失った場合はkeysetごと削除して作り直す
      * */
     @Suppress("ApplySharedPref")
-    private suspend fun resetKeyset(context: Context) {
+    private suspend fun resetKeyset() {
         aead = null
         // apply()では削除が非同期になるのでcommit()で同期的に削除する
         context
@@ -114,15 +119,12 @@ class UserCredentialsLocalDataSource {
             .clear()
             .commit()
         AndroidKeystoreKmsClient().deleteKey(MASTER_KEY_URI)
-        clearCredentials(context)
+        clearCredentials()
     }
 
     @OptIn(ExperimentalEncodingApi::class)
-    private fun encryptCredentials(
-        context: Context,
-        credential: UserCredentialsDataModel,
-    ): UserCredentialsDataModel {
-        val aead = obtainAead(context)
+    private fun encryptCredentials(credential: UserCredentialsDataModel): UserCredentialsDataModel {
+        val aead = obtainAead()
         val encryptedUserName = aead.encrypt(credential.userName.toByteArray(), null)
         val encryptedPassword = aead.encrypt(credential.password.toByteArray(), null)
         return UserCredentialsDataModel(
@@ -132,11 +134,8 @@ class UserCredentialsLocalDataSource {
     }
 
     @OptIn(ExperimentalEncodingApi::class)
-    private fun decryptCredentials(
-        context: Context,
-        credential: UserCredentialsDataModel,
-    ): UserCredentialsDataModel {
-        val aead = obtainAead(context)
+    private fun decryptCredentials(credential: UserCredentialsDataModel): UserCredentialsDataModel {
+        val aead = obtainAead()
         val decryptedUserName = aead.decrypt(Base64.decode(credential.userName), null)
         val decryptedPassword = aead.decrypt(Base64.decode(credential.password), null)
         return UserCredentialsDataModel(
@@ -145,9 +144,9 @@ class UserCredentialsLocalDataSource {
         )
     }
 
-    private fun obtainAead(context: Context): Aead = aead ?: createAead(context).also { aead = it }
+    private fun obtainAead(): Aead = aead ?: createAead().also { aead = it }
 
-    private fun createAead(context: Context): Aead {
+    private fun createAead(): Aead {
         AeadConfig.register()
         return AndroidKeysetManager
             .Builder()

@@ -1,6 +1,5 @@
 package com.punyo.nitechvacancyviewer.data.auth
 
-import android.content.Context
 import android.util.Log
 import androidx.datastore.core.IOException
 import com.punyo.nitechvacancyviewer.application.enums.AuthResultStatus
@@ -26,29 +25,27 @@ constructor(
     override var currentToken: String? = null
         private set
 
-    override suspend fun signInWithSavedCredentials(context: Context): AuthResultStatus {
-        userCredentialsLocalDataSource.loadCredentials(context)?.let {
+    override suspend fun signInWithSavedCredentials(): AuthResultStatus {
+        userCredentialsLocalDataSource.loadCredentials()?.let {
             return acquireToken(it.userName, it.password)
         } ?: return AuthResultStatus.CREDENTIALS_NOT_FOUND
     }
 
     override suspend fun signIn(
-        context: Context,
         userName: String,
         password: String,
     ): AuthResultStatus {
         val result = acquireToken(userName, password)
         if (result == AuthResultStatus.SUCCESS) {
             userCredentialsLocalDataSource.saveCredentials(
-                context,
                 UserCredentialsDataModel(userName, password),
             )
         }
         return result
     }
 
-    override suspend fun signOutAndClearSavedCredentials(context: Context) {
-        userCredentialsLocalDataSource.clearCredentials(context)
+    override suspend fun signOutAndClearSavedCredentials() {
+        userCredentialsLocalDataSource.clearCredentials()
         currentToken = null
         currentUserName = null
         currentPassword = null

@@ -1,8 +1,6 @@
 package com.punyo.nitechvacancyviewer.application.di
 
 import android.content.Context
-import com.punyo.nitechvacancyviewer.data.auth.source.AuthNetworkDataSource
-import com.punyo.nitechvacancyviewer.data.auth.source.UserCredentialsLocalDataSource
 import com.punyo.nitechvacancyviewer.data.building.source.BuildingLocalDataSource
 import com.punyo.nitechvacancyviewer.data.setting.source.SettingLocalDataSource
 import dagger.Module
@@ -18,14 +16,6 @@ object SourceModule {
     @Provides
     @Singleton
     fun provideBuildingLocalDataSource(): BuildingLocalDataSource = BuildingLocalDataSource()
-
-    @Provides
-    @Singleton
-    fun provideAuthNetworkDataSource(): AuthNetworkDataSource = AuthNetworkDataSource()
-
-    @Provides
-    @Singleton
-    fun provideUserCredentialsLocalDataSource(): UserCredentialsLocalDataSource = UserCredentialsLocalDataSource()
 
     @Provides
     @Singleton
