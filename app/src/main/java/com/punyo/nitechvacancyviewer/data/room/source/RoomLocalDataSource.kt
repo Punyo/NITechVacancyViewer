@@ -7,7 +7,7 @@ import com.punyo.nitechvacancyviewer.data.room.model.LectureRoomDao
 import com.punyo.nitechvacancyviewer.data.room.model.LectureRoomDatabase
 import com.punyo.nitechvacancyviewer.data.room.model.LectureRoomEntity
 import com.punyo.nitechvacancyviewer.data.room.model.Room
-import com.punyo.nitechvacancyviewer.data.room.model.RoomsDataModel
+import com.punyo.nitechvacancyviewer.data.room.model.DailyRooms
 import dagger.hilt.android.qualifiers.ApplicationContext
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Element
@@ -25,10 +25,10 @@ constructor(
 ) {
     private lateinit var db: LectureRoomDatabase
     private lateinit var roomDao: LectureRoomDao
-    var loadedRoomsData: RoomsDataModel? = null
+    var loadedRoomsData: DailyRooms? = null
         private set
 
-    suspend fun getDemoRoomsData(): RoomsDataModel {
+    suspend fun getDemoRoomsData(): DailyRooms {
         roomDao =
             androidx.room.Room
                 .databaseBuilder(
@@ -49,7 +49,7 @@ constructor(
                 )
             rooms.add(Room(roomDisplayName, eventsInfo))
         }
-        return RoomsDataModel(rooms.toTypedArray(), LocalDate.now())
+        return DailyRooms(rooms.toTypedArray(), LocalDate.now())
     }
 
     suspend fun saveOneWeekRoomsDataToDBFromHTML(
@@ -105,7 +105,7 @@ constructor(
                     ),
                 )
             }
-            loadedRoomsData = RoomsDataModel(rooms.toTypedArray(), date)
+            loadedRoomsData = DailyRooms(rooms.toTypedArray(), date)
         } else {
             throw NullPointerException("No data found for the given date")
         }
@@ -128,7 +128,7 @@ constructor(
         html: String,
         row: Int,
         earliestDayOfData: LocalDate,
-    ): RoomsDataModel {
+    ): DailyRooms {
         val rooms: MutableList<Room> = mutableListOf()
         val table: Element =
             Jsoup.parse(html).getElementsByClass("kyuko-shisetsu-nofixed")[row]
@@ -155,7 +155,7 @@ constructor(
             }
             rooms.add(Room(roomDisplayName, events.toTypedArray()))
         }
-        return RoomsDataModel(rooms.toTypedArray(), earliestDayOfData.plusDays(row.toLong()))
+        return DailyRooms(rooms.toTypedArray(), earliestDayOfData.plusDays(row.toLong()))
     }
 
     private fun parseTime(time: String): LocalDateTime? =

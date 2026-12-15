@@ -1,6 +1,6 @@
 package com.punyo.nitechvacancyviewer.data.room
 
-import com.punyo.nitechvacancyviewer.data.room.model.RoomsDataModel
+import com.punyo.nitechvacancyviewer.data.room.model.DailyRooms
 import com.punyo.nitechvacancyviewer.data.room.source.RoomLocalDataSource
 import java.time.LocalDate
 import javax.inject.Inject
@@ -35,7 +35,7 @@ constructor(
         }
     }
 
-    override suspend fun getTodayRoomsData(): RoomsDataModel? {
+    override suspend fun getTodayRoomsData(): DailyRooms? {
         if (!isDemoMode) {
             val currentDate = LocalDate.now()
             if (currentDate != roomLocalDatasource.loadedRoomsData?.date) {
