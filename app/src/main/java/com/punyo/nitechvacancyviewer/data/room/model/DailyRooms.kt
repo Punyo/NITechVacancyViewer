@@ -1,6 +1,5 @@
 package com.punyo.nitechvacancyviewer.data.room.model
 
-import com.punyo.nitechvacancyviewer.application.CommonDateTimeFormater
 import com.punyo.nitechvacancyviewer.application.enums.RoomVacancyStatus
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -30,14 +29,7 @@ data class EventInfo(
     val start: LocalDateTime?,
     val end: LocalDateTime?,
     val eventDescription: String = "",
-) {
-    fun getStartAndEndString(): String {
-        val formatter = CommonDateTimeFormater.formatter
-        val startStr = start?.format(formatter) ?: "不明"
-        val endStr = end?.format(formatter) ?: "不明"
-        return "$startStr ～ $endStr"
-    }
-}
+)
 
 sealed class NextEventResult {
     data class Known(val minutes: Int) : NextEventResult()
