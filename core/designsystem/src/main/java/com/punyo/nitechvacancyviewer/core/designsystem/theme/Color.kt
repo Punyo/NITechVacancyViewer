@@ -1,4 +1,4 @@
-package com.punyo.nitechvacancyviewer.theme
+package com.punyo.nitechvacancyviewer.core.designsystem.theme
 import androidx.compose.ui.graphics.Color
 
 val primaryLight = Color(0xFF4C5C92)
