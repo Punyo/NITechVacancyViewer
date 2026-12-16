@@ -34,7 +34,7 @@ import com.punyo.nitechvacancyviewer.R
 import com.punyo.nitechvacancyviewer.core.model.Room
 import com.punyo.nitechvacancyviewer.core.model.vacantCountAt
 import com.punyo.nitechvacancyviewer.ui.component.LastUpdateTimeTextComponent
-import com.punyo.nitechvacancyviewer.ui.component.LoadingProgressIndicatorComponent
+import com.punyo.nitechvacancyviewer.core.designsystem.component.LoadingProgressIndicatorComponent
 import java.time.LocalDateTime
 
 @OptIn(ExperimentalMaterial3Api::class)
