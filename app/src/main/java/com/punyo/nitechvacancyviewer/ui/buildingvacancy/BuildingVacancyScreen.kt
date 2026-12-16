@@ -1,6 +1,5 @@
 package com.punyo.nitechvacancyviewer.ui.buildingvacancy
 
-import android.annotation.SuppressLint
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
@@ -39,7 +38,6 @@ import com.punyo.nitechvacancyviewer.ui.component.LoadingProgressIndicatorCompon
 import java.time.LocalDateTime
 
 @OptIn(ExperimentalMaterial3Api::class)
-@SuppressLint("DiscouragedApi")
 @Composable
 fun BuildingVacancyScreen(
     modifier: Modifier = Modifier,
@@ -57,7 +55,13 @@ fun BuildingVacancyScreen(
         viewModel.loadBuildings()
     }
     if (currentState.buildings != null) {
-        val buildings = currentState.buildings!!
+        val displayedBuildings =
+            currentState.buildings!!
+                .mapNotNull { building ->
+                    buildingDisplayTable[building.id]?.let { displayResources ->
+                        building to displayResources
+                    }
+                }
         PullToRefreshBox(
             modifier = modifier.padding(start = 8.dp, end = 8.dp),
             state = pullToRefreshState,
@@ -71,14 +75,8 @@ fun BuildingVacancyScreen(
                 item(span = { GridItemSpan(maxCurrentLineSpan) }) {
                     LastUpdateTimeTextComponent(lastUpdateTimeString = lastVacancyRefreshTimeString)
                 }
-                items(buildings.size) { index ->
-                    val buildingData = buildings[index]
-                    val buildingNameIdentifier =
-                        context.resources.getIdentifier(
-                            buildingData.id,
-                            "string",
-                            context.packageName,
-                        )
+                items(displayedBuildings.size) { index ->
+                    val (buildingData, displayResources) = displayedBuildings[index]
                     val registeredRoomsData =
                         roomsData
                             .filter { room ->
@@ -88,13 +86,13 @@ fun BuildingVacancyScreen(
                         registeredRoomsData.vacantCountAt(LocalDateTime.now())
                     BuildingsCard(
                         modifier = Modifier.padding(8.dp),
-                        buildingName = buildingNameIdentifier,
-                        buildingImage = buildingImageResourceOf(buildingData.id),
+                        buildingName = displayResources.buildingName,
+                        buildingImage = displayResources.buildingImage,
                         numberOfVacantRooms = numberOfVacantRooms,
                         numberOfRooms = buildingData.roomDisplayNames.size.toUInt(),
                         onClick = {
                             onNavigateToRoomVacancy(
-                                context.getString(buildingNameIdentifier),
+                                context.getString(displayResources.buildingName),
                                 registeredRoomsData,
                             )
                         },
