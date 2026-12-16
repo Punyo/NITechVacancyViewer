@@ -42,7 +42,9 @@ constructor(
         }
         return try {
             val html = campusSquareWebFetcher.fetchRoomsHtml()
-            saveToDBFromHTML(html, date)
+            roomLocalDatasource.saveOneWeekRoomsDataToDB(
+                campusSquareHtmlParser.parse(html, date),
+            )
             FetchRoomsResult.Success
         } catch (e: CancellationException) {
             throw e
@@ -51,17 +53,6 @@ constructor(
         } catch (e: Exception) {
             Log.e("RoomLocalDatasource", e.stackTraceToString())
             FetchRoomsResult.Failure(FetchFailureReason.LayoutChanged)
-        }
-    }
-
-    override suspend fun saveToDBFromHTML(
-        html: String,
-        date: LocalDate,
-    ) {
-        if (!isDemoMode) {
-            roomLocalDatasource.saveOneWeekRoomsDataToDB(
-                campusSquareHtmlParser.parse(html, date),
-            )
         }
     }
 

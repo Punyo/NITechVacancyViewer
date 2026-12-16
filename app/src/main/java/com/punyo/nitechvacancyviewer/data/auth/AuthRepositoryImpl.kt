@@ -21,9 +21,6 @@ constructor(
     private val userCredentialsLocalDataSource: UserCredentialsLocalDataSource,
     private val authSession: AuthSession,
 ) : AuthRepository {
-    override val currentToken: String?
-        get() = authSession.token
-
     override val isSignedIn: Boolean
         get() = authSession.token != null
 
