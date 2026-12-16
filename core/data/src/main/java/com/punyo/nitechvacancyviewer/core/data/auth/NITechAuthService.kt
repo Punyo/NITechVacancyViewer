@@ -1,4 +1,4 @@
-package com.punyo.nitechvacancyviewer.data.auth.source
+package com.punyo.nitechvacancyviewer.core.data.auth
 
 import com.punyo.nitechvacancyviewer.core.data.auth.model.AuthResponse
 import retrofit2.Response

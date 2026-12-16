@@ -1,4 +1,4 @@
-package com.punyo.nitechvacancyviewer.data.room.source
+package com.punyo.nitechvacancyviewer.core.data.room
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -12,7 +12,7 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import com.punyo.nitechvacancyviewer.data.auth.AuthSession
+import com.punyo.nitechvacancyviewer.core.data.auth.AuthSession
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -30,7 +30,7 @@ private const val MAIN_MENU_URL =
 private const val FLOWEXECUTIONKEY_URL =
     "https://rpxkyomu.ict.nitech.ac.jp/campusweb/campussquare.do?_flowId=KHW0001300-flow"
 
-internal sealed interface CampusSquareWebFetchFailure {
+sealed interface CampusSquareWebFetchFailure {
     data object NetworkUnavailable : CampusSquareWebFetchFailure
 
     data class HttpError(
@@ -38,7 +38,7 @@ internal sealed interface CampusSquareWebFetchFailure {
     ) : CampusSquareWebFetchFailure
 }
 
-internal class CampusSquareWebFetchException(
+class CampusSquareWebFetchException(
     val failure: CampusSquareWebFetchFailure,
 ) : Exception()
 

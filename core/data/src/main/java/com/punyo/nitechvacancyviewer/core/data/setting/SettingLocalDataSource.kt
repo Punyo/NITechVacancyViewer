@@ -1,4 +1,4 @@
-package com.punyo.nitechvacancyviewer.data.setting.source
+package com.punyo.nitechvacancyviewer.core.data.setting
 
 import android.content.Context
 import androidx.datastore.preferences.core.edit

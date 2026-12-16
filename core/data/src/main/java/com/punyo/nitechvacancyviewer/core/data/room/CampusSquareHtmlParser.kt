@@ -1,4 +1,4 @@
-package com.punyo.nitechvacancyviewer.data.room.source
+package com.punyo.nitechvacancyviewer.core.data.room
 
 import com.punyo.nitechvacancyviewer.core.model.DailyRooms
 import com.punyo.nitechvacancyviewer.core.model.EventInfo
