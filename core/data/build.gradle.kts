@@ -6,6 +6,9 @@ plugins {
 
 android {
     namespace = "com.punyo.nitechvacancyviewer.core.data"
+    defaultConfig {
+        consumerProguardFiles("consumer-rules.pro")
+    }
 }
 
 dependencies {
