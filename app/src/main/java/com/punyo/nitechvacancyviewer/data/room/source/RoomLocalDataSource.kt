@@ -20,7 +20,6 @@ class RoomLocalDataSource
 @Inject
 constructor(
     @ApplicationContext private val context: Context,
-    private val campusSquareHtmlParser: CampusSquareHtmlParser,
 ) {
     private lateinit var db: LectureRoomDatabase
     private lateinit var roomDao: LectureRoomDao
@@ -53,14 +52,10 @@ constructor(
         return DailyRooms(rooms.toTypedArray(), LocalDate.now())
     }
 
-    suspend fun saveOneWeekRoomsDataToDBFromHTML(
-        html: String,
-        date: LocalDate,
-        overwriteOldRoomsData: Boolean = true,
-    ) {
+    suspend fun saveOneWeekRoomsDataToDB(dailyRooms: List<DailyRooms>) {
         initializeDB()
         val lectureRooms = mutableListOf<LectureRoomEntity>()
-        for (roomsData in campusSquareHtmlParser.parse(html, date)) {
+        for (roomsData in dailyRooms) {
             roomsData.rooms.forEach { room: Room ->
                 lectureRooms.add(
                     LectureRoomEntity(
@@ -71,11 +66,7 @@ constructor(
                 )
             }
         }
-        if (overwriteOldRoomsData) {
-            roomDao.replaceAll(lectureRooms)
-        } else {
-            roomDao.insertAll(lectureRooms)
-        }
+        roomDao.replaceAll(lectureRooms)
     }
 
     suspend fun clearDB() {
