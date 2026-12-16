@@ -44,6 +44,7 @@ android {
             versionNameSuffix = "-debug"
         }
         create("staging") {
+            matchingFallbacks += listOf("release")
             optimization {
                 enable = true
             }
