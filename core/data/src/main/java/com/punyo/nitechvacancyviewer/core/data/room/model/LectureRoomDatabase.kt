@@ -4,6 +4,6 @@ import androidx.room.Database
 import androidx.room.RoomDatabase
 
 @Database(entities = [LectureRoomEntity::class], version = 1)
-abstract class LectureRoomDatabase : RoomDatabase() {
+internal abstract class LectureRoomDatabase : RoomDatabase() {
     abstract fun lectureRoomDao(): LectureRoomDao
 }

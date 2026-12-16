@@ -25,7 +25,7 @@ import kotlin.io.encoding.Base64
 import kotlin.io.encoding.ExperimentalEncodingApi
 
 @Singleton
-class UserCredentialsLocalDataSource
+internal class UserCredentialsLocalDataSource
 @Inject
 constructor(
     @ApplicationContext private val context: Context,

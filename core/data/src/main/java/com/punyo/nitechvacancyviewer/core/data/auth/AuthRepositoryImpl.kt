@@ -13,7 +13,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class AuthRepositoryImpl
+internal class AuthRepositoryImpl
 @Inject
 constructor(
     private val authNetworkDataSource: AuthNetworkDataSource,

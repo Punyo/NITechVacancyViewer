@@ -6,7 +6,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class BuildingRepositoryImpl
+internal class BuildingRepositoryImpl
 @Inject
 constructor(
     private val buildingLocalDatasource: BuildingLocalDataSource,

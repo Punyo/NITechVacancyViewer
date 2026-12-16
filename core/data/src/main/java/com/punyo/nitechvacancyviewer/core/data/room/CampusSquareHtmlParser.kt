@@ -12,7 +12,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class CampusSquareHtmlParser
+internal class CampusSquareHtmlParser
 @Inject
 constructor() {
     fun parse(

@@ -2,7 +2,7 @@ package com.punyo.nitechvacancyviewer.core.data.building.model
 
 import com.google.gson.annotations.SerializedName
 
-data class BuildingJson(
+internal data class BuildingJson(
     @SerializedName("buildingNameResourceName")
     val buildingNameResourceName: String,
     @SerializedName("buildingImageResourceName")
