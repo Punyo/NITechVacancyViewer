@@ -11,11 +11,6 @@ interface RoomRepository {
 
     suspend fun fetchAndSaveRoomsData(date: LocalDate): FetchRoomsResult
 
-    suspend fun saveToDBFromHTML(
-        html: String,
-        date: LocalDate,
-    )
-
     suspend fun getTodayRoomsData(): DailyRooms?
 
     suspend fun clearDB()
