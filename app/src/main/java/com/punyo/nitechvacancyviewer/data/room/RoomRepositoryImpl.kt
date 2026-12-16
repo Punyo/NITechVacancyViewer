@@ -1,6 +1,7 @@
 package com.punyo.nitechvacancyviewer.data.room
 
 import com.punyo.nitechvacancyviewer.data.room.model.DailyRooms
+import com.punyo.nitechvacancyviewer.data.room.source.CampusSquareHtmlParser
 import com.punyo.nitechvacancyviewer.data.room.source.RoomLocalDataSource
 import java.time.LocalDate
 import javax.inject.Inject
@@ -11,6 +12,7 @@ class RoomRepositoryImpl
 @Inject
 constructor(
     private val roomLocalDatasource: RoomLocalDataSource,
+    private val campusSquareHtmlParser: CampusSquareHtmlParser,
 ) : RoomRepository {
     @Volatile
     private var isDemoMode: Boolean = false
@@ -31,7 +33,9 @@ constructor(
         date: LocalDate,
     ) {
         if (!isDemoMode) {
-            roomLocalDatasource.saveOneWeekRoomsDataToDBFromHTML(html, date)
+            roomLocalDatasource.saveOneWeekRoomsDataToDB(
+                campusSquareHtmlParser.parse(html, date),
+            )
         }
     }
 
