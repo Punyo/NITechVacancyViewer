@@ -1,8 +1,8 @@
-package com.punyo.nitechvacancyviewer.data.building.source
+package com.punyo.nitechvacancyviewer.core.data.building
 
 import android.content.Context
-import com.punyo.nitechvacancyviewer.R
-import com.punyo.nitechvacancyviewer.application.GsonInstance
+import com.punyo.nitechvacancyviewer.core.data.DataGson
+import com.punyo.nitechvacancyviewer.core.data.R
 import com.punyo.nitechvacancyviewer.core.data.building.model.BuildingsJson
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
@@ -21,6 +21,6 @@ constructor(
         withContext(Dispatchers.IO) {
             val bufferedReader = BufferedReader(context.resources.openRawResource(R.raw.buildings).reader())
             val jsonString = bufferedReader.use { it.readText() }
-            GsonInstance.gson.fromJson(jsonString, BuildingsJson::class.java)
+            DataGson.gson.fromJson(jsonString, BuildingsJson::class.java)
         }
 }

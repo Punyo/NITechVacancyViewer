@@ -1,13 +1,11 @@
-package com.punyo.nitechvacancyviewer.data.room.source
+package com.punyo.nitechvacancyviewer.core.data.room
 
 import android.content.Context
-import com.punyo.nitechvacancyviewer.application.GsonInstance
+import com.punyo.nitechvacancyviewer.core.data.DataGson
 import com.punyo.nitechvacancyviewer.core.data.room.model.EventInfoJson
 import com.punyo.nitechvacancyviewer.core.data.room.model.LectureRoomDao
 import com.punyo.nitechvacancyviewer.core.data.room.model.LectureRoomDatabase
 import com.punyo.nitechvacancyviewer.core.data.room.model.LectureRoomEntity
-import com.punyo.nitechvacancyviewer.core.data.room.toJson
-import com.punyo.nitechvacancyviewer.core.data.room.toModel
 import com.punyo.nitechvacancyviewer.core.model.DailyRooms
 import com.punyo.nitechvacancyviewer.core.model.Room
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -41,7 +39,7 @@ constructor(
         for (data in acquiredData) {
             val roomDisplayName = data.roomDisplayName
             val eventsInfo =
-                GsonInstance.gson
+                DataGson.gson
                     .fromJson(
                         data.eventsInfoJSON.replace(data.monthDay, LocalDate.now().toString()),
                         Array<EventInfoJson>::class.java,
@@ -61,7 +59,7 @@ constructor(
                     LectureRoomEntity(
                         monthDay = roomsData.date.toString(),
                         roomDisplayName = room.roomDisplayName,
-                        eventsInfoJSON = GsonInstance.gson.toJson(room.eventsInfo.map { it.toJson() }.toTypedArray()),
+                        eventsInfoJSON = DataGson.gson.toJson(room.eventsInfo.map { it.toJson() }.toTypedArray()),
                     ),
                 )
             }
@@ -89,7 +87,7 @@ constructor(
                     Room(
                         roomDisplayName = entity.roomDisplayName,
                         eventsInfo =
-                        GsonInstance.gson
+                        DataGson.gson
                             .fromJson(
                                 entity.eventsInfoJSON,
                                 Array<EventInfoJson>::class.java,

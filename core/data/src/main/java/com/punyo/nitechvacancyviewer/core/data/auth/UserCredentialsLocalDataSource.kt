@@ -1,4 +1,4 @@
-package com.punyo.nitechvacancyviewer.data.auth.source
+package com.punyo.nitechvacancyviewer.core.data.auth
 
 import android.content.Context
 import androidx.datastore.core.DataStore

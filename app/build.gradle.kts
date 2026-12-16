@@ -1,7 +1,6 @@
 plugins {
     alias(libs.plugins.nitech.android.application)
     alias(libs.plugins.nitech.hilt)
-    alias(libs.plugins.nitech.android.room)
     alias(libs.plugins.google.android.gms.oss.licenses.plugin)
 }
 

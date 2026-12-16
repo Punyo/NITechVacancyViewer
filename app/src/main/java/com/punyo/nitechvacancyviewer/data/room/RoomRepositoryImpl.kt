@@ -1,15 +1,15 @@
 package com.punyo.nitechvacancyviewer.data.room
 
 import android.util.Log
+import com.punyo.nitechvacancyviewer.core.data.room.CampusSquareHtmlParser
+import com.punyo.nitechvacancyviewer.core.data.room.CampusSquareWebFetchException
+import com.punyo.nitechvacancyviewer.core.data.room.CampusSquareWebFetchFailure
+import com.punyo.nitechvacancyviewer.core.data.room.CampusSquareWebFetcher
+import com.punyo.nitechvacancyviewer.core.data.room.RoomLocalDataSource
 import com.punyo.nitechvacancyviewer.core.domain.FetchFailureReason
 import com.punyo.nitechvacancyviewer.core.domain.FetchRoomsResult
 import com.punyo.nitechvacancyviewer.core.domain.RoomRepository
 import com.punyo.nitechvacancyviewer.core.model.DailyRooms
-import com.punyo.nitechvacancyviewer.data.room.source.CampusSquareHtmlParser
-import com.punyo.nitechvacancyviewer.data.room.source.CampusSquareWebFetchException
-import com.punyo.nitechvacancyviewer.data.room.source.CampusSquareWebFetchFailure
-import com.punyo.nitechvacancyviewer.data.room.source.CampusSquareWebFetcher
-import com.punyo.nitechvacancyviewer.data.room.source.RoomLocalDataSource
 import kotlinx.coroutines.CancellationException
 import java.time.LocalDate
 import javax.inject.Inject

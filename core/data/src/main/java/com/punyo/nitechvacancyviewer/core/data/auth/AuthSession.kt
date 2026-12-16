@@ -1,4 +1,4 @@
-package com.punyo.nitechvacancyviewer.data.auth
+package com.punyo.nitechvacancyviewer.core.data.auth
 
 import javax.inject.Inject
 import javax.inject.Singleton
