@@ -11,8 +11,8 @@ import com.google.crypto.tink.KeyTemplates
 import com.google.crypto.tink.aead.AeadConfig
 import com.google.crypto.tink.integration.android.AndroidKeysetManager
 import com.google.crypto.tink.integration.android.AndroidKeystoreKmsClient
-import com.punyo.nitechvacancyviewer.data.dto.EncryptedCredentials
-import com.punyo.nitechvacancyviewer.data.dto.UserCredentials
+import com.punyo.nitechvacancyviewer.core.data.auth.model.EncryptedCredentials
+import com.punyo.nitechvacancyviewer.core.data.auth.model.UserCredentials
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.first
 import java.io.IOException

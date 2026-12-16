@@ -1,6 +1,6 @@
-package com.punyo.nitechvacancyviewer.data.mapper
+package com.punyo.nitechvacancyviewer.core.data.room
 
-import com.punyo.nitechvacancyviewer.data.dto.EventInfoJson
+import com.punyo.nitechvacancyviewer.core.data.room.model.EventInfoJson
 import com.punyo.nitechvacancyviewer.core.model.EventInfo
 
 fun EventInfoJson.toModel(): EventInfo = EventInfo(start, end, eventDescription)

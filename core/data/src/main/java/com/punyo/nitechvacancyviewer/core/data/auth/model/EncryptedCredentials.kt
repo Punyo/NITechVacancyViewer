@@ -1,4 +1,4 @@
-package com.punyo.nitechvacancyviewer.data.dto
+package com.punyo.nitechvacancyviewer.core.data.auth.model
 
 data class EncryptedCredentials(
     val userName: String,

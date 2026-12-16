@@ -1,9 +1,9 @@
 package com.punyo.nitechvacancyviewer.data.building
 
+import com.punyo.nitechvacancyviewer.core.data.building.toModel
 import com.punyo.nitechvacancyviewer.core.domain.BuildingRepository
 import com.punyo.nitechvacancyviewer.core.model.Building
 import com.punyo.nitechvacancyviewer.data.building.source.BuildingLocalDataSource
-import com.punyo.nitechvacancyviewer.data.mapper.toModel
 import javax.inject.Inject
 import javax.inject.Singleton
 

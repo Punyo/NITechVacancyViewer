@@ -13,7 +13,6 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.punyo.nitechvacancyviewer.application.GsonInstance
 import com.punyo.nitechvacancyviewer.core.model.Room
 import com.punyo.nitechvacancyviewer.core.model.ThemeSettings
 import com.punyo.nitechvacancyviewer.theme.AppTheme
@@ -94,12 +93,12 @@ fun MainNavigation(
                     },
                     onNavigateToRoomVacancy = { buildingName, rooms ->
                         navController.navigate(
-                            roomVacancyScreenRoute(buildingName, GsonInstance.gson.toJson(rooms)),
+                            roomVacancyScreenRoute(buildingName, NavGson.gson.toJson(rooms)),
                         )
                     },
                     onNavigateToReservationTable = { room ->
                         navController.navigate(
-                            reservationTableScreenRoute(GsonInstance.gson.toJson(room)),
+                            reservationTableScreenRoute(NavGson.gson.toJson(room)),
                         )
                     },
                     settingContent = { modifier ->
@@ -134,7 +133,7 @@ fun MainNavigation(
                 RoomVacancyScreen(
                     buildingName = buildingName,
                     onBackPressed = { navController.popBackStack() },
-                    rooms = GsonInstance.gson.fromJson(roomVacancy, Array<Room>::class.java),
+                    rooms = NavGson.gson.fromJson(roomVacancy, Array<Room>::class.java),
                 )
             }
             composable(
@@ -150,7 +149,7 @@ fun MainNavigation(
                     backStackEntry.arguments?.getString(RESERVATION_TABLE_SCREEN_ARG_ROOM_DATA)
 
                 ReservationTableScreen(
-                    roomData = GsonInstance.gson.fromJson(roomData, Room::class.java),
+                    roomData = NavGson.gson.fromJson(roomData, Room::class.java),
                     onBackPressed = { navController.popBackStack() },
                 )
             }

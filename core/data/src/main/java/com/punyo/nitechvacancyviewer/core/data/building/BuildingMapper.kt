@@ -1,7 +1,7 @@
-package com.punyo.nitechvacancyviewer.data.mapper
+package com.punyo.nitechvacancyviewer.core.data.building
 
+import com.punyo.nitechvacancyviewer.core.data.building.model.BuildingJson
 import com.punyo.nitechvacancyviewer.core.model.Building
-import com.punyo.nitechvacancyviewer.data.dto.BuildingJson
 
 fun BuildingJson.toModel(): Building =
     Building(
