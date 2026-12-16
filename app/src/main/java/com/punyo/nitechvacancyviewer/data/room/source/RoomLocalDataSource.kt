@@ -2,14 +2,14 @@ package com.punyo.nitechvacancyviewer.data.room.source
 
 import android.content.Context
 import com.punyo.nitechvacancyviewer.application.GsonInstance
+import com.punyo.nitechvacancyviewer.core.data.room.model.EventInfoJson
 import com.punyo.nitechvacancyviewer.core.data.room.model.LectureRoomDao
 import com.punyo.nitechvacancyviewer.core.data.room.model.LectureRoomDatabase
 import com.punyo.nitechvacancyviewer.core.data.room.model.LectureRoomEntity
+import com.punyo.nitechvacancyviewer.core.data.room.toJson
+import com.punyo.nitechvacancyviewer.core.data.room.toModel
 import com.punyo.nitechvacancyviewer.core.model.DailyRooms
 import com.punyo.nitechvacancyviewer.core.model.Room
-import com.punyo.nitechvacancyviewer.data.dto.EventInfoJson
-import com.punyo.nitechvacancyviewer.data.mapper.toJson
-import com.punyo.nitechvacancyviewer.data.mapper.toModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.time.LocalDate
 import javax.inject.Inject

@@ -1,6 +1,6 @@
 package com.punyo.nitechvacancyviewer.data.auth.source
 
-import com.punyo.nitechvacancyviewer.data.dto.AuthResponse
+import com.punyo.nitechvacancyviewer.core.data.auth.model.AuthResponse
 import retrofit2.Response
 import retrofit2.http.Header
 import retrofit2.http.POST

@@ -1,4 +1,4 @@
-package com.punyo.nitechvacancyviewer.data.dto
+package com.punyo.nitechvacancyviewer.core.data.room.model
 
 import com.google.gson.annotations.SerializedName
 import java.time.LocalDateTime

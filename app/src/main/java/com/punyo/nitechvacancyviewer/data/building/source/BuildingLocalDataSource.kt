@@ -3,7 +3,7 @@ package com.punyo.nitechvacancyviewer.data.building.source
 import android.content.Context
 import com.punyo.nitechvacancyviewer.R
 import com.punyo.nitechvacancyviewer.application.GsonInstance
-import com.punyo.nitechvacancyviewer.data.dto.BuildingsJson
+import com.punyo.nitechvacancyviewer.core.data.building.model.BuildingsJson
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
