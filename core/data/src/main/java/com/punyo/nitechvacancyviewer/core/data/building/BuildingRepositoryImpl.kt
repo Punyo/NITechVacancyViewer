@@ -1,7 +1,5 @@
-package com.punyo.nitechvacancyviewer.data.building
+package com.punyo.nitechvacancyviewer.core.data.building
 
-import com.punyo.nitechvacancyviewer.core.data.building.BuildingLocalDataSource
-import com.punyo.nitechvacancyviewer.core.data.building.toModel
 import com.punyo.nitechvacancyviewer.core.domain.BuildingRepository
 import com.punyo.nitechvacancyviewer.core.model.Building
 import javax.inject.Inject
