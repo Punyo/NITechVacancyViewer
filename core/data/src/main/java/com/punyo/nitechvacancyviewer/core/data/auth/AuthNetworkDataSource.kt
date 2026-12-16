@@ -11,7 +11,7 @@ import javax.inject.Singleton
 import kotlin.jvm.Throws
 
 @Singleton
-class AuthNetworkDataSource
+internal class AuthNetworkDataSource
 @Inject
 constructor() {
     private val retrofit =

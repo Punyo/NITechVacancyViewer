@@ -4,7 +4,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class AuthSession
+internal class AuthSession
 @Inject
 constructor() {
     var token: String? = null

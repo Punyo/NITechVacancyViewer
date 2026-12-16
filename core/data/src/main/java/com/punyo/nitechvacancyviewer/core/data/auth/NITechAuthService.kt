@@ -6,7 +6,7 @@ import retrofit2.http.Header
 import retrofit2.http.POST
 import retrofit2.http.Query
 
-interface NITechAuthService {
+internal interface NITechAuthService {
     @POST("openam/json/authenticate")
     suspend fun getToken(
         @Header("X-OpenAM-Username") username: String,

@@ -5,7 +5,7 @@ import androidx.room.Entity
 import androidx.room.PrimaryKey
 
 @Entity(tableName = "lecture_room")
-data class LectureRoomEntity(
+internal data class LectureRoomEntity(
     @PrimaryKey(autoGenerate = true)
     @ColumnInfo(name = "unique_id")
     val uniqueId: Int = 0,

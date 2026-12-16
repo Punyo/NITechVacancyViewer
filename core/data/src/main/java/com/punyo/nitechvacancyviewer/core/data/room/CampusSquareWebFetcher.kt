@@ -30,7 +30,7 @@ private const val MAIN_MENU_URL =
 private const val FLOWEXECUTIONKEY_URL =
     "https://rpxkyomu.ict.nitech.ac.jp/campusweb/campussquare.do?_flowId=KHW0001300-flow"
 
-sealed interface CampusSquareWebFetchFailure {
+internal sealed interface CampusSquareWebFetchFailure {
     data object NetworkUnavailable : CampusSquareWebFetchFailure
 
     data class HttpError(
@@ -38,12 +38,12 @@ sealed interface CampusSquareWebFetchFailure {
     ) : CampusSquareWebFetchFailure
 }
 
-class CampusSquareWebFetchException(
+internal class CampusSquareWebFetchException(
     val failure: CampusSquareWebFetchFailure,
 ) : Exception()
 
 @Singleton
-class CampusSquareWebFetcher
+internal class CampusSquareWebFetcher
 @Inject
 constructor(
     @ApplicationContext private val context: Context,

@@ -11,7 +11,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class RoomRepositoryImpl
+internal class RoomRepositoryImpl
 @Inject
 constructor(
     private val roomLocalDatasource: RoomLocalDataSource,

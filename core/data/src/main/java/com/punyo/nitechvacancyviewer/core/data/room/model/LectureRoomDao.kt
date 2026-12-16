@@ -6,7 +6,7 @@ import androidx.room.Query
 import androidx.room.Transaction
 
 @Dao
-interface LectureRoomDao {
+internal interface LectureRoomDao {
     @Insert
     suspend fun insert(lectureRoomEntity: LectureRoomEntity)
 

@@ -12,7 +12,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class SettingLocalDataSource
+internal class SettingLocalDataSource
 @Inject
 constructor(
     @ApplicationContext private val context: Context,
