@@ -28,7 +28,7 @@ import com.punyo.nitechvacancyviewer.R
 import com.punyo.nitechvacancyviewer.core.model.Room
 import com.punyo.nitechvacancyviewer.core.designsystem.theme.AppTheme
 import com.punyo.nitechvacancyviewer.ui.buildingvacancy.BuildingVacancyScreen
-import com.punyo.nitechvacancyviewer.ui.component.LoadingProgressIndicatorComponent
+import com.punyo.nitechvacancyviewer.core.designsystem.component.LoadingProgressIndicatorComponent
 import com.punyo.nitechvacancyviewer.ui.roomreservation.RoomReservationScreen
 import kotlinx.coroutines.delay
 
