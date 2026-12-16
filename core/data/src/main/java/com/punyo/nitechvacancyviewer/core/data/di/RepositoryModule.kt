@@ -1,13 +1,13 @@
-package com.punyo.nitechvacancyviewer.application.di
+package com.punyo.nitechvacancyviewer.core.data.di
 
+import com.punyo.nitechvacancyviewer.core.data.auth.AuthRepositoryImpl
+import com.punyo.nitechvacancyviewer.core.data.building.BuildingRepositoryImpl
+import com.punyo.nitechvacancyviewer.core.data.room.RoomRepositoryImpl
+import com.punyo.nitechvacancyviewer.core.data.setting.SettingRepositoryImpl
 import com.punyo.nitechvacancyviewer.core.domain.AuthRepository
 import com.punyo.nitechvacancyviewer.core.domain.BuildingRepository
 import com.punyo.nitechvacancyviewer.core.domain.RoomRepository
 import com.punyo.nitechvacancyviewer.core.domain.SettingRepository
-import com.punyo.nitechvacancyviewer.data.auth.AuthRepositoryImpl
-import com.punyo.nitechvacancyviewer.data.building.BuildingRepositoryImpl
-import com.punyo.nitechvacancyviewer.data.room.RoomRepositoryImpl
-import com.punyo.nitechvacancyviewer.data.setting.SettingRepositoryImpl
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
