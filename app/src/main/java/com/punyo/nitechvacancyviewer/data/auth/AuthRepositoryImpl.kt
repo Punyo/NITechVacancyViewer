@@ -2,7 +2,7 @@ package com.punyo.nitechvacancyviewer.data.auth
 
 import android.util.Log
 import com.punyo.nitechvacancyviewer.application.enums.AuthResultStatus
-import com.punyo.nitechvacancyviewer.data.auth.model.UserCredentialsDataModel
+import com.punyo.nitechvacancyviewer.data.dto.UserCredentials
 import com.punyo.nitechvacancyviewer.data.auth.source.AuthNetworkDataSource
 import com.punyo.nitechvacancyviewer.data.auth.source.UserCredentialsLocalDataSource
 import kotlinx.coroutines.CoroutineScope
@@ -38,7 +38,7 @@ constructor(
         val result = acquireToken(userName, password)
         if (result == AuthResultStatus.SUCCESS) {
             userCredentialsLocalDataSource.saveCredentials(
-                UserCredentialsDataModel(userName, password),
+                UserCredentials(userName, password),
             )
         }
         return result
