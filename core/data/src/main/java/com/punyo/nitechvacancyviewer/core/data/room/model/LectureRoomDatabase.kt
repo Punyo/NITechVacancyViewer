@@ -1,4 +1,4 @@
-package com.punyo.nitechvacancyviewer.data.room.model
+package com.punyo.nitechvacancyviewer.core.data.room.model
 
 import androidx.room.Database
 import androidx.room.RoomDatabase
