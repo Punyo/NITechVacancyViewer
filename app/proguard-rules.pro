@@ -81,4 +81,3 @@
 ##---------------End: proguard configuration for Gson  ----------
 
 -keep class com.punyo.nitechvacancyviewer.core.model.** { *; }
--keep class com.punyo.nitechvacancyviewer.data.dto.** { *; }

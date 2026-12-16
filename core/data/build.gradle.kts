@@ -5,10 +5,11 @@ plugins {
 }
 
 android {
+    namespace = "com.punyo.nitechvacancyviewer.core.data"
     defaultConfig {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        consumerProguardFiles("consumer-rules.pro")
     }
-    namespace = "com.punyo.nitechvacancyviewer.core.data"
 }
 
 dependencies {
