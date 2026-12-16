@@ -1,6 +1,5 @@
-package com.punyo.nitechvacancyviewer.data.room.model
+package com.punyo.nitechvacancyviewer.core.model
 
-import com.punyo.nitechvacancyviewer.application.enums.RoomVacancyStatus
 import java.time.LocalDate
 import java.time.LocalDateTime
 

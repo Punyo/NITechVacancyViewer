@@ -1,8 +1,8 @@
 package com.punyo.nitechvacancyviewer.data.room.source
 
-import com.punyo.nitechvacancyviewer.data.room.model.DailyRooms
-import com.punyo.nitechvacancyviewer.data.room.model.EventInfo
-import com.punyo.nitechvacancyviewer.data.room.model.Room
+import com.punyo.nitechvacancyviewer.core.model.DailyRooms
+import com.punyo.nitechvacancyviewer.core.model.EventInfo
+import com.punyo.nitechvacancyviewer.core.model.Room
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Element
 import java.time.DateTimeException

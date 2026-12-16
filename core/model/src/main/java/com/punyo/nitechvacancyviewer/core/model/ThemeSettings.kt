@@ -1,4 +1,4 @@
-package com.punyo.nitechvacancyviewer.data.setting.model
+package com.punyo.nitechvacancyviewer.core.model
 
 enum class ThemeSettings {
     LIGHT,

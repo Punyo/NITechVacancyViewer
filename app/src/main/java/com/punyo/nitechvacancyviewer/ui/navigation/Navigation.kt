@@ -14,8 +14,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.punyo.nitechvacancyviewer.application.GsonInstance
-import com.punyo.nitechvacancyviewer.data.room.model.Room
-import com.punyo.nitechvacancyviewer.data.setting.model.ThemeSettings
+import com.punyo.nitechvacancyviewer.core.model.Room
+import com.punyo.nitechvacancyviewer.core.model.ThemeSettings
 import com.punyo.nitechvacancyviewer.theme.AppTheme
 import com.punyo.nitechvacancyviewer.ui.component.ReservationTableScreen
 import com.punyo.nitechvacancyviewer.ui.initialize.InitializeScreen

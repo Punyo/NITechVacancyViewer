@@ -1,6 +1,6 @@
 package com.punyo.nitechvacancyviewer.data.setting
 
-import com.punyo.nitechvacancyviewer.data.setting.model.ThemeSettings
+import com.punyo.nitechvacancyviewer.core.model.ThemeSettings
 import kotlinx.coroutines.flow.Flow
 
 interface SettingRepository {

@@ -8,8 +8,8 @@ import com.punyo.nitechvacancyviewer.data.mapper.toModel
 import com.punyo.nitechvacancyviewer.data.room.model.LectureRoomDao
 import com.punyo.nitechvacancyviewer.data.room.model.LectureRoomDatabase
 import com.punyo.nitechvacancyviewer.data.room.model.LectureRoomEntity
-import com.punyo.nitechvacancyviewer.data.room.model.Room
-import com.punyo.nitechvacancyviewer.data.room.model.DailyRooms
+import com.punyo.nitechvacancyviewer.core.model.Room
+import com.punyo.nitechvacancyviewer.core.model.DailyRooms
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.time.LocalDate
 import javax.inject.Inject

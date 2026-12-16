@@ -1,4 +1,4 @@
-package com.punyo.nitechvacancyviewer.application.enums
+package com.punyo.nitechvacancyviewer.core.model
 
 enum class RoomVacancyStatus {
     VACANT,
