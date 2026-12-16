@@ -1,4 +1,4 @@
-package com.punyo.nitechvacancyviewer.application.enums
+package com.punyo.nitechvacancyviewer.core.domain
 
 enum class AuthResultStatus {
     SUCCESS,

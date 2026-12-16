@@ -1,7 +1,7 @@
 package com.punyo.nitechvacancyviewer.ui.buildingvacancy
 
 import androidx.lifecycle.ViewModel
-import com.punyo.nitechvacancyviewer.data.building.BuildingRepository
+import com.punyo.nitechvacancyviewer.core.domain.BuildingRepository
 import com.punyo.nitechvacancyviewer.core.model.Building
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow

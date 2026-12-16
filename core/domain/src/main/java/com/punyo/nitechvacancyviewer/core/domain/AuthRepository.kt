@@ -1,6 +1,4 @@
-package com.punyo.nitechvacancyviewer.data.auth
-
-import com.punyo.nitechvacancyviewer.application.enums.AuthResultStatus
+package com.punyo.nitechvacancyviewer.core.domain
 
 interface AuthRepository {
     val isSignedIn: Boolean

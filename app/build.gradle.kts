@@ -60,6 +60,7 @@ android {
 
 dependencies {
     implementation(projects.core.model)
+    implementation(projects.core.domain)
 
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
