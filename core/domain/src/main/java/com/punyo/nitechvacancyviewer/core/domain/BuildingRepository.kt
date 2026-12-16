@@ -1,4 +1,4 @@
-package com.punyo.nitechvacancyviewer.data.building
+package com.punyo.nitechvacancyviewer.core.domain
 
 import com.punyo.nitechvacancyviewer.core.model.Building
 

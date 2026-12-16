@@ -45,7 +45,7 @@ import androidx.core.graphics.createBitmap
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.punyo.nitechvacancyviewer.R
-import com.punyo.nitechvacancyviewer.application.enums.AuthResultStatus
+import com.punyo.nitechvacancyviewer.core.domain.AuthResultStatus
 import com.punyo.nitechvacancyviewer.theme.AppTheme
 
 @Composable

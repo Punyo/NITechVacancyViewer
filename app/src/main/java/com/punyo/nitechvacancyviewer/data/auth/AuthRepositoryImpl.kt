@@ -1,10 +1,11 @@
 package com.punyo.nitechvacancyviewer.data.auth
 
 import android.util.Log
-import com.punyo.nitechvacancyviewer.application.enums.AuthResultStatus
-import com.punyo.nitechvacancyviewer.data.dto.UserCredentials
+import com.punyo.nitechvacancyviewer.core.domain.AuthRepository
+import com.punyo.nitechvacancyviewer.core.domain.AuthResultStatus
 import com.punyo.nitechvacancyviewer.data.auth.source.AuthNetworkDataSource
 import com.punyo.nitechvacancyviewer.data.auth.source.UserCredentialsLocalDataSource
+import com.punyo.nitechvacancyviewer.data.dto.UserCredentials
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
