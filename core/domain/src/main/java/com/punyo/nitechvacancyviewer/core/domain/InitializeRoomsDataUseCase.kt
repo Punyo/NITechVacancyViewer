@@ -1,10 +1,5 @@
-package com.punyo.nitechvacancyviewer.domain
+package com.punyo.nitechvacancyviewer.core.domain
 
-import com.punyo.nitechvacancyviewer.core.domain.AuthRepository
-import com.punyo.nitechvacancyviewer.core.domain.AuthResultStatus
-import com.punyo.nitechvacancyviewer.core.domain.FetchFailureReason
-import com.punyo.nitechvacancyviewer.core.domain.FetchRoomsResult
-import com.punyo.nitechvacancyviewer.core.domain.RoomRepository
 import java.time.LocalDate
 import javax.inject.Inject
 
