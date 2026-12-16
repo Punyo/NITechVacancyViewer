@@ -1,0 +1,12 @@
+package com.punyo.nitechvacancyviewer.data.dto
+
+import com.google.gson.annotations.SerializedName
+
+data class BuildingJson(
+    @SerializedName("buildingNameResourceName")
+    val buildingNameResourceName: String,
+    @SerializedName("buildingImageResourceName")
+    val buildingImageResourceName: String,
+    @SerializedName("buildingRoomDisplayNames")
+    val buildingRoomDisplayNames: Array<String>,
+)
