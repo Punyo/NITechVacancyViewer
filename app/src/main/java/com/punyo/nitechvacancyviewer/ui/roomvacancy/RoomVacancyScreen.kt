@@ -24,7 +24,7 @@ import com.punyo.nitechvacancyviewer.core.model.EventInfo
 import com.punyo.nitechvacancyviewer.core.model.Room
 import com.punyo.nitechvacancyviewer.core.model.currentEventAt
 import com.punyo.nitechvacancyviewer.core.model.vacancyAt
-import com.punyo.nitechvacancyviewer.theme.AppTheme
+import com.punyo.nitechvacancyviewer.core.designsystem.theme.AppTheme
 import com.punyo.nitechvacancyviewer.ui.component.TopAppBarWithBackArrowComponent
 import java.time.LocalDateTime
 

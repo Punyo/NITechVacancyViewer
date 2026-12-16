@@ -1,4 +1,4 @@
-package com.punyo.nitechvacancyviewer.theme
+package com.punyo.nitechvacancyviewer.core.designsystem.theme
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
