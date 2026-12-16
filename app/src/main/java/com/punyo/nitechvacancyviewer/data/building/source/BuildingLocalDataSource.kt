@@ -3,7 +3,7 @@ package com.punyo.nitechvacancyviewer.data.building.source
 import android.content.Context
 import com.punyo.nitechvacancyviewer.R
 import com.punyo.nitechvacancyviewer.application.GsonInstance
-import com.punyo.nitechvacancyviewer.data.building.model.BuildingsDataModel
+import com.punyo.nitechvacancyviewer.data.dto.BuildingsJson
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -17,10 +17,10 @@ class BuildingLocalDataSource
 constructor(
     @ApplicationContext private val context: Context,
 ) {
-    suspend fun getBuildingsDataFromJson(): BuildingsDataModel =
+    suspend fun getBuildingsDataFromJson(): BuildingsJson =
         withContext(Dispatchers.IO) {
             val bufferedReader = BufferedReader(context.resources.openRawResource(R.raw.buildings).reader())
             val jsonString = bufferedReader.use { it.readText() }
-            GsonInstance.gson.fromJson(jsonString, BuildingsDataModel::class.java)
+            GsonInstance.gson.fromJson(jsonString, BuildingsJson::class.java)
         }
 }

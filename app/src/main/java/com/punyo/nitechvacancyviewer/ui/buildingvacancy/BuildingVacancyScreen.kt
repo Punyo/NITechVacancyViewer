@@ -75,28 +75,23 @@ fun BuildingVacancyScreen(
                     val buildingData = buildings[index]
                     val buildingNameIdentifier =
                         context.resources.getIdentifier(
-                            buildingData.buildingNameResourceName,
+                            buildingData.id,
                             "string",
                             context.packageName,
                         )
                     val registeredRoomsData =
                         roomsData
                             .filter { room ->
-                                buildingData.buildingRoomDisplayNames.contains(room.roomDisplayName)
+                                buildingData.roomDisplayNames.contains(room.roomDisplayName)
                             }.toTypedArray()
                     val numberOfVacantRooms =
                         registeredRoomsData.vacantCountAt(LocalDateTime.now())
                     BuildingsCard(
                         modifier = Modifier.padding(8.dp),
                         buildingName = buildingNameIdentifier,
-                        buildingImage =
-                        context.resources.getIdentifier(
-                            buildingData.buildingImageResourceName,
-                            "drawable",
-                            context.packageName,
-                        ),
+                        buildingImage = buildingImageResourceOf(buildingData.id),
                         numberOfVacantRooms = numberOfVacantRooms,
-                        numberOfRooms = buildingData.buildingRoomDisplayNames.size.toUInt(),
+                        numberOfRooms = buildingData.roomDisplayNames.size.toUInt(),
                         onClick = {
                             onNavigateToRoomVacancy(
                                 context.getString(buildingNameIdentifier),
