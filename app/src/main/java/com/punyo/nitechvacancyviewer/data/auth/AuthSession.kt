@@ -1,0 +1,19 @@
+package com.punyo.nitechvacancyviewer.data.auth
+
+import javax.inject.Inject
+import javax.inject.Singleton
+
+@Singleton
+class AuthSession
+@Inject
+constructor() {
+    var token: String? = null
+    var userName: String? = null
+    var password: String? = null
+
+    fun clear() {
+        token = null
+        userName = null
+        password = null
+    }
+}

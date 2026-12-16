@@ -19,11 +19,10 @@ class AuthRepositoryImpl
 constructor(
     private val authNetworkDataSource: AuthNetworkDataSource,
     private val userCredentialsLocalDataSource: UserCredentialsLocalDataSource,
+    private val authSession: AuthSession,
 ) : AuthRepository {
-    private var currentUserName: String? = null
-    private var currentPassword: String? = null
-    override var currentToken: String? = null
-        private set
+    override val currentToken: String?
+        get() = authSession.token
 
     override suspend fun signInWithSavedCredentials(): AuthResultStatus {
         userCredentialsLocalDataSource.loadCredentials()?.let {
@@ -46,9 +45,7 @@ constructor(
 
     override suspend fun signOutAndClearSavedCredentials() {
         userCredentialsLocalDataSource.clearCredentials()
-        currentToken = null
-        currentUserName = null
-        currentPassword = null
+        authSession.clear()
     }
 
     private suspend fun acquireToken(
@@ -65,9 +62,9 @@ constructor(
                 }
             val result = token.await()
             if (result != null) {
-                currentToken = result
-                currentPassword = password
-                currentUserName = userName
+                authSession.token = result
+                authSession.password = password
+                authSession.userName = userName
                 Log.d("AuthRepository", "Token acquired successfully")
                 return AuthResultStatus.SUCCESS
             }
