@@ -24,6 +24,9 @@ constructor(
     override val currentToken: String?
         get() = authSession.token
 
+    override val isSignedIn: Boolean
+        get() = authSession.token != null
+
     override suspend fun signInWithSavedCredentials(): AuthResultStatus {
         userCredentialsLocalDataSource.loadCredentials()?.let {
             return acquireToken(it.userName, it.password)

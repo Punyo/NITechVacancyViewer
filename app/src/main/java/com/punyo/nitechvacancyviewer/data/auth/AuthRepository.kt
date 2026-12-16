@@ -9,6 +9,8 @@ interface AuthRepository {
      */
     val currentToken: String?
 
+    val isSignedIn: Boolean
+
     suspend fun signInWithSavedCredentials(): AuthResultStatus
 
     suspend fun signIn(
