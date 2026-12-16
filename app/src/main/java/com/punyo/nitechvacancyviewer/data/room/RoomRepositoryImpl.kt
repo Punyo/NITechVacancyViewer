@@ -3,7 +3,7 @@ package com.punyo.nitechvacancyviewer.data.room
 import android.util.Log
 import com.punyo.nitechvacancyviewer.application.enums.FetchFailureReason
 import com.punyo.nitechvacancyviewer.application.enums.FetchRoomsResult
-import com.punyo.nitechvacancyviewer.data.room.model.DailyRooms
+import com.punyo.nitechvacancyviewer.core.model.DailyRooms
 import com.punyo.nitechvacancyviewer.data.room.source.CampusSquareHtmlParser
 import com.punyo.nitechvacancyviewer.data.room.source.CampusSquareWebFetchException
 import com.punyo.nitechvacancyviewer.data.room.source.CampusSquareWebFetchFailure

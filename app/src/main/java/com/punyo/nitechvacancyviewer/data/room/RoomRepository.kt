@@ -1,7 +1,7 @@
 package com.punyo.nitechvacancyviewer.data.room
 
 import com.punyo.nitechvacancyviewer.application.enums.FetchRoomsResult
-import com.punyo.nitechvacancyviewer.data.room.model.DailyRooms
+import com.punyo.nitechvacancyviewer.core.model.DailyRooms
 import java.time.LocalDate
 
 interface RoomRepository {

@@ -1,4 +1,4 @@
-package com.punyo.nitechvacancyviewer.data.building.model
+package com.punyo.nitechvacancyviewer.core.model
 
 data class Building(
     val id: String,

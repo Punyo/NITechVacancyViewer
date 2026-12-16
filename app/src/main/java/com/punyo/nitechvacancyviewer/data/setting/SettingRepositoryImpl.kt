@@ -1,6 +1,6 @@
 package com.punyo.nitechvacancyviewer.data.setting
 
-import com.punyo.nitechvacancyviewer.data.setting.model.ThemeSettings
+import com.punyo.nitechvacancyviewer.core.model.ThemeSettings
 import com.punyo.nitechvacancyviewer.data.setting.source.SettingLocalDataSource
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
