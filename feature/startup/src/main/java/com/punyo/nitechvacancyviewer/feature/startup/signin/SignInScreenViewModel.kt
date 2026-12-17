@@ -1,4 +1,4 @@
-package com.punyo.nitechvacancyviewer.ui.signin
+package com.punyo.nitechvacancyviewer.feature.startup.signin
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

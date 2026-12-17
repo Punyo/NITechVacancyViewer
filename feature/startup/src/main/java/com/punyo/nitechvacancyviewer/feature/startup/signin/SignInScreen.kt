@@ -1,4 +1,4 @@
-package com.punyo.nitechvacancyviewer.ui.signin
+package com.punyo.nitechvacancyviewer.feature.startup.signin
 
 import android.graphics.Canvas
 import androidx.compose.foundation.Image
@@ -44,8 +44,9 @@ import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.createBitmap
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.punyo.nitechvacancyviewer.R
+import com.punyo.nitechvacancyviewer.feature.startup.R
 import com.punyo.nitechvacancyviewer.core.designsystem.theme.AppTheme
+import com.punyo.nitechvacancyviewer.core.designsystem.R as DesignSystemR
 import com.punyo.nitechvacancyviewer.core.domain.AuthResultStatus
 
 @Composable
@@ -126,7 +127,7 @@ fun SignInScreen(
             ResourcesCompat
                 .getDrawable(
                     LocalContext.current.resources,
-                    R.mipmap.ic_launcher_foreground,
+                    DesignSystemR.mipmap.ic_launcher_foreground,
                     LocalContext.current.theme,
                 )?.let { drawable ->
                     val bitmap =
