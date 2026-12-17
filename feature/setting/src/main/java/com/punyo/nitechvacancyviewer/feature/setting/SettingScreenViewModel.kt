@@ -1,4 +1,4 @@
-package com.punyo.nitechvacancyviewer.ui.setting
+package com.punyo.nitechvacancyviewer.feature.setting
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

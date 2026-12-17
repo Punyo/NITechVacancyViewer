@@ -1,0 +1,23 @@
+<resources>
+    <string name="UI_DIALOG_SELECT_THEME_TITLE">テーマを選択</string>
+    <string name="UI_TEXT_ABOUT_APP">アプリについて</string>
+    <string name="UI_TEXT_CANCEL">キャンセル</string>
+    <string name="UI_TEXT_GENERAL_SETTINGS">全般</string>
+    <string name="UI_TEXT_LICENSE">ライセンス</string>
+    <string name="UI_TEXT_OK">OK</string>
+    <string name="UI_TEXT_OPEN_OS_APP_SETTINGS">OSのアプリ設定を開く</string>
+    <string name="UI_TEXT_PRIVACY_POLICY">プライバシーポリシー</string>
+    <string name="UI_TEXT_SIGN_OUT">ログアウト</string>
+    <string name="UI_TEXT_SOURCE_CODE">ソースコード</string>
+    <string name="UI_TEXT_STORE_PAGE">ストアページ</string>
+    <string name="UI_TEXT_THEME">テーマ</string>
+    <string name="UI_TEXT_THEME_DARK">ダークテーマ</string>
+    <string name="UI_TEXT_THEME_LIGHT">ライトテーマ</string>
+    <string name="UI_TEXT_THEME_SYSTEM">システム既定のテーマ</string>
+    <string name="UI_TEXT_TOS">利用規約</string>
+    <string name="UI_TEXT_VERSION">バージョン</string>
+    <string name="URL_PRIVACY_POLICY">https://punyo.github.io/legal/privacypolicy.html</string>
+    <string name="URL_SOURCE_CODE">https://github.com/Punyo/NITechVacancyViewer</string>
+    <string name="URL_STORE_PAGE">https://play.google.com/store/apps/details?id=com.punyo.nitechvacancyviewer</string>
+    <string name="URL_TOS">https://punyo.github.io/legal/tos.html</string>
+</resources>
