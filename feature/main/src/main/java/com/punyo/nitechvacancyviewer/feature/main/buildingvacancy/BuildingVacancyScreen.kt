@@ -1,4 +1,4 @@
-package com.punyo.nitechvacancyviewer.ui.buildingvacancy
+package com.punyo.nitechvacancyviewer.feature.main.buildingvacancy
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
@@ -30,10 +30,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.punyo.nitechvacancyviewer.R
+import com.punyo.nitechvacancyviewer.feature.main.R
 import com.punyo.nitechvacancyviewer.core.model.Room
 import com.punyo.nitechvacancyviewer.core.model.vacantCountAt
-import com.punyo.nitechvacancyviewer.ui.component.LastUpdateTimeTextComponent
+import com.punyo.nitechvacancyviewer.core.designsystem.component.LastUpdateTimeTextComponent
 import com.punyo.nitechvacancyviewer.core.designsystem.component.LoadingProgressIndicatorComponent
 import java.time.LocalDateTime
 
