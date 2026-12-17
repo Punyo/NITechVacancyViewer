@@ -63,6 +63,10 @@ dependencies {
     implementation(projects.core.data)
     implementation(projects.core.designsystem)
 
+    implementation(projects.feature.startup)
+    implementation(projects.feature.main)
+    implementation(projects.feature.setting)
+
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.core.ktx)
