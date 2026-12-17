@@ -85,4 +85,4 @@ nitech-android-room = { id = "com.punyo.nitechvacancyviewer.android.room" }
 nitech-android-library = { id = "com.punyo.nitechvacancyviewer.android.library" }
 nitech-android-library-compose = { id = "com.punyo.nitechvacancyviewer.android.library.compose" }
 nitech-jvm-library = { id = "com.punyo.nitechvacancyviewer.jvm.library" }
-nitech-android-feature = { id = "nitech.android.feature" }
+nitech-android-feature = { id = "com.punyo.nitechvacancyviewer.android.feature" }
