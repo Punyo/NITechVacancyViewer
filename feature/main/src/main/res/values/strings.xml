@@ -1,0 +1,7 @@
+<resources>
+    <string name="UI_LISTITEM_TEXT_OCCUPY">使用中：%s</string>
+    <string name="UI_LISTITEM_TEXT_VACANT">空室</string>
+    <string name="UI_LISTITEM_TEXT_NO_RESERVATION">予約なし</string>
+    <string name="UI_LISTITEM_TEXT_RESERVATION_NUM">%d件の予約</string>
+    <string name="UI_TEXT_NO_RESERVATION">予約がありません</string>
+</resources>
