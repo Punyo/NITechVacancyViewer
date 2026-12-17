@@ -18,7 +18,7 @@ import com.punyo.nitechvacancyviewer.core.model.ThemeSettings
 import com.punyo.nitechvacancyviewer.core.designsystem.theme.AppTheme
 import com.punyo.nitechvacancyviewer.feature.main.roomreservation.ReservationTableScreen
 import com.punyo.nitechvacancyviewer.feature.startup.initialize.InitializeScreen
-import com.punyo.nitechvacancyviewer.ui.main.MainScreen
+import com.punyo.nitechvacancyviewer.feature.main.MainScreen
 import com.punyo.nitechvacancyviewer.feature.main.roomvacancy.RoomVacancyScreen
 import com.punyo.nitechvacancyviewer.feature.setting.SettingScreen
 import com.punyo.nitechvacancyviewer.feature.startup.signin.SignInScreen

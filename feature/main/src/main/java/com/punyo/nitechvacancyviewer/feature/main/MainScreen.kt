@@ -1,4 +1,4 @@
-package com.punyo.nitechvacancyviewer.ui.main
+package com.punyo.nitechvacancyviewer.feature.main
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -24,7 +24,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.punyo.nitechvacancyviewer.R
 import com.punyo.nitechvacancyviewer.core.model.Room
 import com.punyo.nitechvacancyviewer.core.designsystem.theme.AppTheme
 import com.punyo.nitechvacancyviewer.feature.main.buildingvacancy.BuildingVacancyScreen

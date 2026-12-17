@@ -1,6 +1,3 @@
 <resources>
     <string name="APP_NAME_LABEL">NITechSearch：名工大の講義室使用状況検索アプリ</string>
-    <string name="UI_NAVIGATIONBARITEM_TEXT_RESERVATION">今日の予約状況</string>
-    <string name="UI_NAVIGATIONBARITEM_TEXT_HOME">ホーム</string>
-    <string name="UI_NAVIGATIONBARITEM_TEXT_SETTINGS">設定</string>
 </resources>
