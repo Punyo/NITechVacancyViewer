@@ -1,4 +1,4 @@
-package com.punyo.nitechvacancyviewer.ui.roomreservation
+package com.punyo.nitechvacancyviewer.feature.main.roomreservation
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxSize
@@ -9,7 +9,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import com.punyo.nitechvacancyviewer.R
+import com.punyo.nitechvacancyviewer.feature.main.R
 import com.punyo.nitechvacancyviewer.core.model.Room
 
 @Composable

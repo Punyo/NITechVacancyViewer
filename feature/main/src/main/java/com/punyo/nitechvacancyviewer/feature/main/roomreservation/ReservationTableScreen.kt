@@ -1,4 +1,4 @@
-package com.punyo.nitechvacancyviewer.ui.component
+package com.punyo.nitechvacancyviewer.feature.main.roomreservation
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,9 +15,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import com.punyo.nitechvacancyviewer.R
-import com.punyo.nitechvacancyviewer.application.CommonDateTimeFormater
+import com.punyo.nitechvacancyviewer.feature.main.R
+import com.punyo.nitechvacancyviewer.feature.main.CommonDateTimeFormater
 import com.punyo.nitechvacancyviewer.core.model.EventInfo
+import com.punyo.nitechvacancyviewer.core.designsystem.component.TopAppBarWithBackArrowComponent
 import com.punyo.nitechvacancyviewer.core.model.Room
 
 @Composable

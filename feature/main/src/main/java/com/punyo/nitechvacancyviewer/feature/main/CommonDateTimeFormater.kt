@@ -1,4 +1,4 @@
-package com.punyo.nitechvacancyviewer.application
+package com.punyo.nitechvacancyviewer.feature.main
 
 import java.time.format.DateTimeFormatter
 

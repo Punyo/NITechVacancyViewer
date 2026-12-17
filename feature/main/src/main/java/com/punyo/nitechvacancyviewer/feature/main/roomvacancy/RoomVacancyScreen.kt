@@ -1,4 +1,4 @@
-package com.punyo.nitechvacancyviewer.ui.roomvacancy
+package com.punyo.nitechvacancyviewer.feature.main.roomvacancy
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -18,14 +18,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import com.punyo.nitechvacancyviewer.R
+import com.punyo.nitechvacancyviewer.feature.main.R
 import com.punyo.nitechvacancyviewer.core.model.RoomVacancyStatus
 import com.punyo.nitechvacancyviewer.core.model.EventInfo
 import com.punyo.nitechvacancyviewer.core.model.Room
 import com.punyo.nitechvacancyviewer.core.model.currentEventAt
 import com.punyo.nitechvacancyviewer.core.model.vacancyAt
 import com.punyo.nitechvacancyviewer.core.designsystem.theme.AppTheme
-import com.punyo.nitechvacancyviewer.ui.component.TopAppBarWithBackArrowComponent
+import com.punyo.nitechvacancyviewer.core.designsystem.component.TopAppBarWithBackArrowComponent
 import java.time.LocalDateTime
 
 @Composable
