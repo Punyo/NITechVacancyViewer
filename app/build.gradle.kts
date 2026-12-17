@@ -73,7 +73,6 @@ dependencies {
 
     implementation(libs.play.services.licenses)
     implementation(libs.coil.compose)
-    implementation(libs.accompanist.flowlayout)
     implementation(libs.gson)
     implementation(libs.hilt.android.navigation.compose)
 
