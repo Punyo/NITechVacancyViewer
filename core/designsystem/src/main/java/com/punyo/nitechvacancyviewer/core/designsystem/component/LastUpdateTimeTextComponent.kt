@@ -1,4 +1,4 @@
-package com.punyo.nitechvacancyviewer.ui.component
+package com.punyo.nitechvacancyviewer.core.designsystem.component
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -7,7 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.punyo.nitechvacancyviewer.R
+import com.punyo.nitechvacancyviewer.core.designsystem.R
 
 @Composable
 fun LastUpdateTimeTextComponent(modifier: Modifier = Modifier, lastUpdateTimeString: String) {

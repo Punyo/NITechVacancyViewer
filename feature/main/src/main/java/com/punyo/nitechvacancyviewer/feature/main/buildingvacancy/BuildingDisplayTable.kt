@@ -1,8 +1,8 @@
-package com.punyo.nitechvacancyviewer.ui.buildingvacancy
+package com.punyo.nitechvacancyviewer.feature.main.buildingvacancy
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import com.punyo.nitechvacancyviewer.R
+import com.punyo.nitechvacancyviewer.feature.main.R
 
 internal data class BuildingDisplayResources(
     @StringRes val buildingName: Int,

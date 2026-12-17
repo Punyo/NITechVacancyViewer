@@ -1,4 +1,4 @@
-package com.punyo.nitechvacancyviewer.ui.buildingvacancy
+package com.punyo.nitechvacancyviewer.feature.main.buildingvacancy
 
 import androidx.lifecycle.ViewModel
 import com.punyo.nitechvacancyviewer.core.domain.BuildingRepository
