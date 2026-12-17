@@ -17,11 +17,11 @@ import com.punyo.nitechvacancyviewer.core.model.Room
 import com.punyo.nitechvacancyviewer.core.model.ThemeSettings
 import com.punyo.nitechvacancyviewer.core.designsystem.theme.AppTheme
 import com.punyo.nitechvacancyviewer.ui.component.ReservationTableScreen
-import com.punyo.nitechvacancyviewer.ui.initialize.InitializeScreen
+import com.punyo.nitechvacancyviewer.feature.startup.initialize.InitializeScreen
 import com.punyo.nitechvacancyviewer.ui.main.MainScreen
 import com.punyo.nitechvacancyviewer.ui.roomvacancy.RoomVacancyScreen
 import com.punyo.nitechvacancyviewer.feature.setting.SettingScreen
-import com.punyo.nitechvacancyviewer.ui.signin.SignInScreen
+import com.punyo.nitechvacancyviewer.feature.startup.signin.SignInScreen
 
 const val ROOM_VACANCY_SCREEN_ROUTE = "RoomVacancyScreen/{buildingName}/{roomsData}"
 const val ROOM_VACANCY_SCREEN_ARG_BUILDING_NAME = "buildingName"
