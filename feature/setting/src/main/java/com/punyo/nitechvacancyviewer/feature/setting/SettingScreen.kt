@@ -1,4 +1,4 @@
-package com.punyo.nitechvacancyviewer.ui.setting
+package com.punyo.nitechvacancyviewer.feature.setting
 
 import android.content.Intent
 import android.net.Uri
@@ -45,7 +45,6 @@ import androidx.compose.ui.window.Dialog
 import androidx.core.net.toUri
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.google.android.gms.oss.licenses.OssLicensesMenuActivity
-import com.punyo.nitechvacancyviewer.R
 import com.punyo.nitechvacancyviewer.core.model.ThemeSettings
 import com.punyo.nitechvacancyviewer.core.designsystem.theme.AppTheme
 
