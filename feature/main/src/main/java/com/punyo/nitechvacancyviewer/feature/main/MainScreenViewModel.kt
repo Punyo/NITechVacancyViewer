@@ -1,8 +1,7 @@
-package com.punyo.nitechvacancyviewer.ui.main
+package com.punyo.nitechvacancyviewer.feature.main
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.punyo.nitechvacancyviewer.feature.main.CommonDateTimeFormater
 import com.punyo.nitechvacancyviewer.core.domain.RoomRepository
 import com.punyo.nitechvacancyviewer.core.model.Room
 import dagger.hilt.android.lifecycle.HiltViewModel
