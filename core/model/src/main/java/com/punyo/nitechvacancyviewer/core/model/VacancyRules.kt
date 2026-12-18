@@ -6,17 +6,17 @@ fun RoomEvent.occupiesAt(time: LocalDateTime): Boolean =
     start == null || end == null || (time.isAfter(start) && time.isBefore(end))
 
 fun LectureRoom.vacancyAt(time: LocalDateTime): VacancyStatus =
-    if (eventsInfo.any { it.occupiesAt(time) }) VacancyStatus.OCCUPY else VacancyStatus.VACANT
+    if (events.any { it.occupiesAt(time) }) VacancyStatus.OCCUPY else VacancyStatus.VACANT
 
 fun LectureRoom.currentEventAt(time: LocalDateTime): RoomEvent? =
-    eventsInfo.find {
+    events.find {
         it.start != null && it.end != null &&
             time.isAfter(it.start) && time.isBefore(it.end)
-    } ?: eventsInfo.find { it.start == null || it.end == null }
+    } ?: events.find { it.start == null || it.end == null }
 
 fun LectureRoom.nextEventAfter(now: LocalDateTime): NextEventResult {
     val nextEvent =
-        eventsInfo
+        events
             .filter { event ->
                 event.start != null && now.isBefore(event.start)
             }.minByOrNull { it.start!! }
@@ -27,7 +27,7 @@ fun LectureRoom.nextEventAfter(now: LocalDateTime): NextEventResult {
             NextEventResult.Known(diff / 60)
         }
 
-        eventsInfo.any { it.start == null } -> NextEventResult.Unknown
+        events.any { it.start == null } -> NextEventResult.Unknown
         else -> NextEventResult.None
     }
 }

@@ -21,17 +21,17 @@ fun RoomReservationScreen(
     LazyColumn(modifier = modifier.fillMaxSize()) {
         items(roomsData.size) { index ->
             val room = roomsData[index]
-            val eventsInfo = room.eventsInfo
+            val events = room.events
             ListItem(
                 modifier =
                 Modifier.clickable {
                     onNavigateToReservationTable(room)
                 },
-                headlineContent = { Text(text = room.roomDisplayName) },
+                headlineContent = { Text(text = room.displayName) },
                 supportingContent = {
-                    if (eventsInfo.isNotEmpty()) {
+                    if (events.isNotEmpty()) {
                         Text(
-                            text = stringResource(R.string.UI_LISTITEM_TEXT_RESERVATION_NUM).format(eventsInfo.size),
+                            text = stringResource(R.string.UI_LISTITEM_TEXT_RESERVATION_NUM).format(events.size),
                         )
                     } else {
                         Text(text = stringResource(R.string.UI_LISTITEM_TEXT_NO_RESERVATION))

@@ -80,7 +80,7 @@ fun BuildingVacancyScreen(
                     val registeredRoomsData =
                         roomsData
                             .filter { room ->
-                                buildingData.roomDisplayNames.contains(room.roomDisplayName)
+                                buildingData.roomDisplayNames.contains(room.displayName)
                             }.toTypedArray()
                     val numberOfVacantRooms =
                         registeredRoomsData.vacantCountAt(LocalDateTime.now())
