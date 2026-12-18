@@ -38,14 +38,14 @@ constructor(
         val rooms: MutableList<LectureRoom> = mutableListOf()
         for (data in acquiredData) {
             val roomDisplayName = data.roomDisplayName
-            val eventsInfo =
+            val events =
                 DataGson.gson
                     .fromJson(
                         data.eventsInfoJSON.replace(data.monthDay, LocalDate.now().toString()),
                         Array<EventInfoJson>::class.java,
                     ).map { it.toModel() }
                     .toTypedArray()
-            rooms.add(LectureRoom(roomDisplayName, eventsInfo))
+            rooms.add(LectureRoom(roomDisplayName, events))
         }
         return DailySchedule(rooms.toTypedArray(), LocalDate.now())
     }
@@ -58,8 +58,8 @@ constructor(
                 lectureRooms.add(
                     LectureRoomEntity(
                         monthDay = roomsData.date.toString(),
-                        roomDisplayName = room.roomDisplayName,
-                        eventsInfoJSON = DataGson.gson.toJson(room.eventsInfo.map { it.toJson() }.toTypedArray()),
+                        roomDisplayName = room.displayName,
+                        eventsInfoJSON = DataGson.gson.toJson(room.events.map { it.toJson() }.toTypedArray()),
                     ),
                 )
             }
@@ -85,8 +85,8 @@ constructor(
             acquiredData.forEach { entity ->
                 rooms.add(
                     LectureRoom(
-                        roomDisplayName = entity.roomDisplayName,
-                        eventsInfo =
+                        displayName = entity.roomDisplayName,
+                        events =
                         DataGson.gson
                             .fromJson(
                                 entity.eventsInfoJSON,

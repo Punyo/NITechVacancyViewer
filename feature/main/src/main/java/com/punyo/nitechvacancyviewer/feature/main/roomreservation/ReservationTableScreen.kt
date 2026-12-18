@@ -30,7 +30,7 @@ fun ReservationTableScreen(
         modifier = Modifier.fillMaxSize(),
         topBar = {
             TopAppBarWithBackArrowComponent(
-                headerText = roomData.roomDisplayName,
+                headerText = roomData.displayName,
                 onBackPressed = onBackPressed,
             )
         },
@@ -41,10 +41,10 @@ fun ReservationTableScreen(
                 .padding(innerPadding)
                 .verticalScroll(rememberScrollState()),
         ) {
-            val events = roomData.eventsInfo
+            val events = roomData.events
             events.forEach { event ->
                 ListItem(
-                    headlineContent = { Text(text = event.eventDescription) },
+                    headlineContent = { Text(text = event.description) },
                     supportingContent = { Text(text = event.getStartAndEndString()) },
                 )
                 HorizontalDivider()

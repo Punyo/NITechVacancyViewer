@@ -45,7 +45,7 @@ constructor() {
                     RoomEvent(
                         start = parseTime(eventTimes[0])?.plusDays(row.toLong()),
                         end = parseTime(eventTimes[1])?.plusDays(row.toLong()),
-                        eventDescription = eventStrings[1],
+                        description = eventStrings[1],
                     ),
                 )
             }

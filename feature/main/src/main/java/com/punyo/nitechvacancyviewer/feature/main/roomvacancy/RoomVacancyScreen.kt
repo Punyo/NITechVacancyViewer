@@ -71,7 +71,7 @@ private fun RoomVacancyScreenInternal(
                 ListItem(
                     headlineContent = {
                         Text(
-                            text = room.roomDisplayName,
+                            text = room.displayName,
                         )
                     },
                     leadingContent = {
@@ -100,7 +100,7 @@ private fun RoomVacancyScreenInternal(
                                 VacancyStatus.VACANT -> stringResource(id = R.string.UI_LISTITEM_TEXT_VACANT)
                                 VacancyStatus.OCCUPY ->
                                     stringResource(id = R.string.UI_LISTITEM_TEXT_OCCUPY).format(
-                                        room.currentEventAt(currentTime)?.eventDescription ?: "",
+                                        room.currentEventAt(currentTime)?.description ?: "",
                                     )
                             },
                         )
