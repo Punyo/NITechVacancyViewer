@@ -1,6 +1,6 @@
 package com.punyo.nitechvacancyviewer.core.data.room
 
-import com.punyo.nitechvacancyviewer.core.model.DailyRooms
+import com.punyo.nitechvacancyviewer.core.model.DailySchedule
 import com.punyo.nitechvacancyviewer.core.model.RoomEvent
 import com.punyo.nitechvacancyviewer.core.model.LectureRoom
 import org.jsoup.Jsoup
@@ -18,13 +18,13 @@ constructor() {
     fun parse(
         html: String,
         earliestDayOfData: LocalDate,
-    ): List<DailyRooms> = (0..6).map { row -> extractDailyRoomsFromHtml(html, row, earliestDayOfData) }
+    ): List<DailySchedule> = (0..6).map { row -> extractDailyScheduleFromHtml(html, row, earliestDayOfData) }
 
-    private fun extractDailyRoomsFromHtml(
+    private fun extractDailyScheduleFromHtml(
         html: String,
         row: Int,
         earliestDayOfData: LocalDate,
-    ): DailyRooms {
+    ): DailySchedule {
         val rooms: MutableList<LectureRoom> = mutableListOf()
         val table: Element =
             Jsoup.parse(html).getElementsByClass("kyuko-shisetsu-nofixed")[row]
@@ -51,7 +51,7 @@ constructor() {
             }
             rooms.add(LectureRoom(roomDisplayName, events.toTypedArray()))
         }
-        return DailyRooms(rooms.toTypedArray(), earliestDayOfData.plusDays(row.toLong()))
+        return DailySchedule(rooms.toTypedArray(), earliestDayOfData.plusDays(row.toLong()))
     }
 
     private fun parseTime(time: String): LocalDateTime? =

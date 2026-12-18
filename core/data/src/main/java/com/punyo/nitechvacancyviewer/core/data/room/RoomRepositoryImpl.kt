@@ -1,10 +1,10 @@
 package com.punyo.nitechvacancyviewer.core.data.room
 
 import android.util.Log
+import com.punyo.nitechvacancyviewer.core.domain.RoomRepository
 import com.punyo.nitechvacancyviewer.core.domain.FetchFailureReason
 import com.punyo.nitechvacancyviewer.core.domain.FetchRoomsResult
-import com.punyo.nitechvacancyviewer.core.domain.RoomRepository
-import com.punyo.nitechvacancyviewer.core.model.DailyRooms
+import com.punyo.nitechvacancyviewer.core.model.DailySchedule
 import kotlinx.coroutines.CancellationException
 import java.time.LocalDate
 import javax.inject.Inject
@@ -52,7 +52,7 @@ constructor(
         }
     }
 
-    override suspend fun getTodayRoomsData(): DailyRooms? {
+    override suspend fun getTodayRoomsData(): DailySchedule? {
         if (!isDemoMode) {
             val currentDate = LocalDate.now()
             if (currentDate != roomLocalDatasource.loadedRoomsData?.date) {
