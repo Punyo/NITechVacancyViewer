@@ -3,7 +3,7 @@ package com.punyo.nitechvacancyviewer.core.model
 import java.time.LocalDate
 
 data class DailyRooms(
-    val rooms: Array<Room>,
+    val rooms: Array<LectureRoom>,
     val date: LocalDate,
 ) {
     override fun equals(other: Any?): Boolean {

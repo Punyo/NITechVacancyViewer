@@ -6,8 +6,8 @@ import com.punyo.nitechvacancyviewer.core.data.room.model.EventInfoJson
 import com.punyo.nitechvacancyviewer.core.data.room.model.LectureRoomDao
 import com.punyo.nitechvacancyviewer.core.data.room.model.LectureRoomDatabase
 import com.punyo.nitechvacancyviewer.core.data.room.model.LectureRoomEntity
+import com.punyo.nitechvacancyviewer.core.model.LectureRoom
 import com.punyo.nitechvacancyviewer.core.model.DailyRooms
-import com.punyo.nitechvacancyviewer.core.model.Room
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.time.LocalDate
 import javax.inject.Inject
@@ -35,7 +35,7 @@ constructor(
                 .build()
                 .lectureRoomDao()
         val acquiredData = roomDao.getAll()
-        val rooms: MutableList<Room> = mutableListOf()
+        val rooms: MutableList<LectureRoom> = mutableListOf()
         for (data in acquiredData) {
             val roomDisplayName = data.roomDisplayName
             val eventsInfo =
@@ -45,7 +45,7 @@ constructor(
                         Array<EventInfoJson>::class.java,
                     ).map { it.toModel() }
                     .toTypedArray()
-            rooms.add(Room(roomDisplayName, eventsInfo))
+            rooms.add(LectureRoom(roomDisplayName, eventsInfo))
         }
         return DailyRooms(rooms.toTypedArray(), LocalDate.now())
     }
@@ -54,7 +54,7 @@ constructor(
         initializeDB()
         val lectureRooms = mutableListOf<LectureRoomEntity>()
         for (roomsData in dailyRooms) {
-            roomsData.rooms.forEach { room: Room ->
+            roomsData.rooms.forEach { room: LectureRoom ->
                 lectureRooms.add(
                     LectureRoomEntity(
                         monthDay = roomsData.date.toString(),
@@ -81,10 +81,10 @@ constructor(
         initializeDB()
         val acquiredData = roomDao.getByDate(date.toString())
         if (acquiredData.isNotEmpty()) {
-            val rooms: MutableList<Room> = mutableListOf()
+            val rooms: MutableList<LectureRoom> = mutableListOf()
             acquiredData.forEach { entity ->
                 rooms.add(
-                    Room(
+                    LectureRoom(
                         roomDisplayName = entity.roomDisplayName,
                         eventsInfo =
                         DataGson.gson

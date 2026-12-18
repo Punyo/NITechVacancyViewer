@@ -1,6 +1,6 @@
 package com.punyo.nitechvacancyviewer.core.model
 
-data class Room(
+data class LectureRoom(
     val roomDisplayName: String,
-    val eventsInfo: Array<EventInfo>,
+    val eventsInfo: Array<RoomEvent>,
 )

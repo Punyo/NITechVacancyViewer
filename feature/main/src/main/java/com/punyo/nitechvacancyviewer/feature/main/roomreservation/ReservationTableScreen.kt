@@ -17,13 +17,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import com.punyo.nitechvacancyviewer.feature.main.R
 import com.punyo.nitechvacancyviewer.feature.main.CommonDateTimeFormater
-import com.punyo.nitechvacancyviewer.core.model.EventInfo
+import com.punyo.nitechvacancyviewer.core.model.RoomEvent
 import com.punyo.nitechvacancyviewer.core.designsystem.component.TopAppBarWithBackArrowComponent
-import com.punyo.nitechvacancyviewer.core.model.Room
+import com.punyo.nitechvacancyviewer.core.model.LectureRoom
 
 @Composable
 fun ReservationTableScreen(
-    roomData: Room,
+    roomData: LectureRoom,
     onBackPressed: () -> Unit,
 ) {
     Scaffold(
@@ -67,7 +67,7 @@ fun ReservationTableScreen(
     }
 }
 
-private fun EventInfo.getStartAndEndString(): String {
+private fun RoomEvent.getStartAndEndString(): String {
     val formatter = CommonDateTimeFormater.formatter
     val startStr = start?.format(formatter) ?: "不明"
     val endStr = end?.format(formatter) ?: "不明"
