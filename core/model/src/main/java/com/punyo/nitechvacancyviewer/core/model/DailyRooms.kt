@@ -19,23 +19,6 @@ data class DailyRooms(
     override fun hashCode(): Int = rooms.contentHashCode()
 }
 
-data class Room(
-    val roomDisplayName: String,
-    val eventsInfo: Array<EventInfo>,
-)
-
-data class EventInfo(
-    val start: LocalDateTime?,
-    val end: LocalDateTime?,
-    val eventDescription: String = "",
-)
-
-sealed class NextEventResult {
-    data class Known(val minutes: Int) : NextEventResult()
-    object Unknown : NextEventResult()
-    object None : NextEventResult()
-}
-
 fun EventInfo.occupiesAt(time: LocalDateTime): Boolean =
     start == null || end == null || (time.isAfter(start) && time.isBefore(end))
 
