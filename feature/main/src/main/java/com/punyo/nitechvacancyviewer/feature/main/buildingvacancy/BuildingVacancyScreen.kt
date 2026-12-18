@@ -31,7 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.punyo.nitechvacancyviewer.feature.main.R
-import com.punyo.nitechvacancyviewer.core.model.Room
+import com.punyo.nitechvacancyviewer.core.model.LectureRoom
 import com.punyo.nitechvacancyviewer.core.model.vacantCountAt
 import com.punyo.nitechvacancyviewer.core.designsystem.component.LastUpdateTimeTextComponent
 import com.punyo.nitechvacancyviewer.core.designsystem.component.LoadingProgressIndicatorComponent
@@ -41,11 +41,11 @@ import java.time.LocalDateTime
 @Composable
 fun BuildingVacancyScreen(
     modifier: Modifier = Modifier,
-    onNavigateToRoomVacancy: (buildingName: String, rooms: Array<Room>) -> Unit,
+    onNavigateToRoomVacancy: (buildingName: String, rooms: Array<LectureRoom>) -> Unit,
     onRefreshVacancy: () -> Unit,
     isRefreshVacancy: Boolean,
     lastVacancyRefreshTimeString: String,
-    roomsData: Array<Room>,
+    roomsData: Array<LectureRoom>,
     viewModel: VacancyComponentViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current

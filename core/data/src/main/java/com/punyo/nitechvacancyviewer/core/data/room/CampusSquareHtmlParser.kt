@@ -1,8 +1,8 @@
 package com.punyo.nitechvacancyviewer.core.data.room
 
 import com.punyo.nitechvacancyviewer.core.model.DailyRooms
-import com.punyo.nitechvacancyviewer.core.model.EventInfo
-import com.punyo.nitechvacancyviewer.core.model.Room
+import com.punyo.nitechvacancyviewer.core.model.RoomEvent
+import com.punyo.nitechvacancyviewer.core.model.LectureRoom
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Element
 import java.time.DateTimeException
@@ -25,7 +25,7 @@ constructor() {
         row: Int,
         earliestDayOfData: LocalDate,
     ): DailyRooms {
-        val rooms: MutableList<Room> = mutableListOf()
+        val rooms: MutableList<LectureRoom> = mutableListOf()
         val table: Element =
             Jsoup.parse(html).getElementsByClass("kyuko-shisetsu-nofixed")[row]
         val tableBody: Element = table.getElementsByTag("tbody").first()!!
@@ -37,19 +37,19 @@ constructor() {
                     .getElementsByAttributeValue("valign", "top")
                     .first()!!
                     .getElementsByClass("kyuko-shi-jugyo")
-            val events: MutableList<EventInfo> = mutableListOf()
+            val events: MutableList<RoomEvent> = mutableListOf()
             eventsData.forEach { event ->
                 val eventStrings = event.text().split("　")
                 val eventTimes = eventStrings[0].split("-")
                 events.add(
-                    EventInfo(
+                    RoomEvent(
                         start = parseTime(eventTimes[0])?.plusDays(row.toLong()),
                         end = parseTime(eventTimes[1])?.plusDays(row.toLong()),
                         eventDescription = eventStrings[1],
                     ),
                 )
             }
-            rooms.add(Room(roomDisplayName, events.toTypedArray()))
+            rooms.add(LectureRoom(roomDisplayName, events.toTypedArray()))
         }
         return DailyRooms(rooms.toTypedArray(), earliestDayOfData.plusDays(row.toLong()))
     }

@@ -10,13 +10,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.punyo.nitechvacancyviewer.feature.main.R
-import com.punyo.nitechvacancyviewer.core.model.Room
+import com.punyo.nitechvacancyviewer.core.model.LectureRoom
 
 @Composable
 fun RoomReservationScreen(
     modifier: Modifier = Modifier,
-    roomsData: Array<Room>,
-    onNavigateToReservationTable: (room: Room) -> Unit,
+    roomsData: Array<LectureRoom>,
+    onNavigateToReservationTable: (room: LectureRoom) -> Unit,
 ) {
     LazyColumn(modifier = modifier.fillMaxSize()) {
         items(roomsData.size) { index ->

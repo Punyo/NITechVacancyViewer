@@ -20,8 +20,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.punyo.nitechvacancyviewer.feature.main.R
 import com.punyo.nitechvacancyviewer.core.model.RoomVacancyStatus
-import com.punyo.nitechvacancyviewer.core.model.EventInfo
-import com.punyo.nitechvacancyviewer.core.model.Room
+import com.punyo.nitechvacancyviewer.core.model.RoomEvent
+import com.punyo.nitechvacancyviewer.core.model.LectureRoom
 import com.punyo.nitechvacancyviewer.core.model.currentEventAt
 import com.punyo.nitechvacancyviewer.core.model.vacancyAt
 import com.punyo.nitechvacancyviewer.core.designsystem.theme.AppTheme
@@ -32,7 +32,7 @@ import java.time.LocalDateTime
 fun RoomVacancyScreen(
     buildingName: String,
     onBackPressed: () -> Unit = {},
-    rooms: Array<Room>,
+    rooms: Array<LectureRoom>,
 ) {
     val currentTime = LocalDateTime.now()
 
@@ -47,7 +47,7 @@ fun RoomVacancyScreen(
 @Composable
 private fun RoomVacancyScreenInternal(
     buildingName: String,
-    rooms: Array<Room>,
+    rooms: Array<LectureRoom>,
     currentTime: LocalDateTime,
     onBackPressed: () -> Unit = {},
 ) {
@@ -119,20 +119,20 @@ private fun RoomVacancyScreen() {
     val currentTime = LocalDateTime.now()
     val rooms =
         arrayOf(
-            Room(
+            LectureRoom(
                 "部屋1",
                 arrayOf(
-                    EventInfo(
+                    RoomEvent(
                         currentTime.minusHours(1),
                         currentTime.plusHours(1),
                         "数理情報概論",
                     ),
                 ),
             ),
-            Room(
+            LectureRoom(
                 "部屋2",
                 arrayOf(
-                    EventInfo(
+                    RoomEvent(
                         currentTime.plusHours(1),
                         currentTime.plusHours(2),
                         "イベント2",
