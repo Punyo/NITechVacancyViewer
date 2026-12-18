@@ -19,7 +19,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.punyo.nitechvacancyviewer.feature.main.R
-import com.punyo.nitechvacancyviewer.core.model.RoomVacancyStatus
+import com.punyo.nitechvacancyviewer.core.model.VacancyStatus
 import com.punyo.nitechvacancyviewer.core.model.RoomEvent
 import com.punyo.nitechvacancyviewer.core.model.LectureRoom
 import com.punyo.nitechvacancyviewer.core.model.currentEventAt
@@ -76,7 +76,7 @@ private fun RoomVacancyScreenInternal(
                     },
                     leadingContent = {
                         when (roomVacancyStatus) {
-                            RoomVacancyStatus.VACANT -> {
+                            VacancyStatus.VACANT -> {
                                 Icon(
                                     imageVector = Icons.Outlined.CheckCircle,
                                     contentDescription = stringResource(id = R.string.UI_LISTITEM_TEXT_VACANT),
@@ -84,7 +84,7 @@ private fun RoomVacancyScreenInternal(
                                 )
                             }
 
-                            RoomVacancyStatus.OCCUPY -> {
+                            VacancyStatus.OCCUPY -> {
                                 Icon(
                                     painter = painterResource(id = R.drawable.outline_cancel_24),
                                     contentDescription = stringResource(id = R.string.UI_LISTITEM_TEXT_OCCUPY),
@@ -97,8 +97,8 @@ private fun RoomVacancyScreenInternal(
                         Text(
                             text =
                             when (roomVacancyStatus) {
-                                RoomVacancyStatus.VACANT -> stringResource(id = R.string.UI_LISTITEM_TEXT_VACANT)
-                                RoomVacancyStatus.OCCUPY ->
+                                VacancyStatus.VACANT -> stringResource(id = R.string.UI_LISTITEM_TEXT_VACANT)
+                                VacancyStatus.OCCUPY ->
                                     stringResource(id = R.string.UI_LISTITEM_TEXT_OCCUPY).format(
                                         room.currentEventAt(currentTime)?.eventDescription ?: "",
                                     )

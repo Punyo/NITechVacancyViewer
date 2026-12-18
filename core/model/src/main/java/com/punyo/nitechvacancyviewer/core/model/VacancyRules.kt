@@ -5,8 +5,8 @@ import java.time.LocalDateTime
 fun RoomEvent.occupiesAt(time: LocalDateTime): Boolean =
     start == null || end == null || (time.isAfter(start) && time.isBefore(end))
 
-fun LectureRoom.vacancyAt(time: LocalDateTime): RoomVacancyStatus =
-    if (eventsInfo.any { it.occupiesAt(time) }) RoomVacancyStatus.OCCUPY else RoomVacancyStatus.VACANT
+fun LectureRoom.vacancyAt(time: LocalDateTime): VacancyStatus =
+    if (eventsInfo.any { it.occupiesAt(time) }) VacancyStatus.OCCUPY else VacancyStatus.VACANT
 
 fun LectureRoom.currentEventAt(time: LocalDateTime): RoomEvent? =
     eventsInfo.find {
@@ -34,6 +34,6 @@ fun LectureRoom.nextEventAfter(now: LocalDateTime): NextEventResult {
 
 fun Array<LectureRoom>.vacantCountAt(time: LocalDateTime): UInt =
     filter { room ->
-        room.vacancyAt(time) == RoomVacancyStatus.VACANT
+        room.vacancyAt(time) == VacancyStatus.VACANT
     }.size
         .toUInt()

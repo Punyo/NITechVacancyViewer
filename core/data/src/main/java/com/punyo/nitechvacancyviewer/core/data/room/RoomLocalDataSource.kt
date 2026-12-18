@@ -7,7 +7,7 @@ import com.punyo.nitechvacancyviewer.core.data.room.model.LectureRoomDao
 import com.punyo.nitechvacancyviewer.core.data.room.model.LectureRoomDatabase
 import com.punyo.nitechvacancyviewer.core.data.room.model.LectureRoomEntity
 import com.punyo.nitechvacancyviewer.core.model.LectureRoom
-import com.punyo.nitechvacancyviewer.core.model.DailyRooms
+import com.punyo.nitechvacancyviewer.core.model.DailySchedule
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.time.LocalDate
 import javax.inject.Inject
@@ -21,10 +21,10 @@ constructor(
 ) {
     private lateinit var db: LectureRoomDatabase
     private lateinit var roomDao: LectureRoomDao
-    var loadedRoomsData: DailyRooms? = null
+    var loadedRoomsData: DailySchedule? = null
         private set
 
-    suspend fun getDemoRoomsData(): DailyRooms {
+    suspend fun getDemoRoomsData(): DailySchedule {
         roomDao =
             androidx.room.Room
                 .databaseBuilder(
@@ -47,10 +47,10 @@ constructor(
                     .toTypedArray()
             rooms.add(LectureRoom(roomDisplayName, eventsInfo))
         }
-        return DailyRooms(rooms.toTypedArray(), LocalDate.now())
+        return DailySchedule(rooms.toTypedArray(), LocalDate.now())
     }
 
-    suspend fun saveOneWeekRoomsDataToDB(dailyRooms: List<DailyRooms>) {
+    suspend fun saveOneWeekRoomsDataToDB(dailyRooms: List<DailySchedule>) {
         initializeDB()
         val lectureRooms = mutableListOf<LectureRoomEntity>()
         for (roomsData in dailyRooms) {
@@ -96,7 +96,7 @@ constructor(
                     ),
                 )
             }
-            loadedRoomsData = DailyRooms(rooms.toTypedArray(), date)
+            loadedRoomsData = DailySchedule(rooms.toTypedArray(), date)
         } else {
             throw NullPointerException("No data found for the given date")
         }
