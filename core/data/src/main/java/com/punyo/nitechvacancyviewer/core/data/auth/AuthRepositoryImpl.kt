@@ -10,9 +10,7 @@ import kotlinx.coroutines.async
 import java.io.IOException
 import java.security.AccessControlException
 import javax.inject.Inject
-import javax.inject.Singleton
 
-@Singleton
 internal class AuthRepositoryImpl
 @Inject
 constructor(

@@ -20,7 +20,6 @@ import kotlinx.coroutines.withContext
 import org.jsoup.Jsoup
 import java.util.concurrent.atomic.AtomicBoolean
 import javax.inject.Inject
-import javax.inject.Singleton
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 
@@ -42,7 +41,6 @@ internal class CampusSquareWebFetchException(
     val failure: CampusSquareWebFetchFailure,
 ) : Exception()
 
-@Singleton
 internal class CampusSquareWebFetcher
 @Inject
 constructor(
