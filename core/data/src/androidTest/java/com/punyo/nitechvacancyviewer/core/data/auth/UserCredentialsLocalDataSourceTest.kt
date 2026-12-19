@@ -1,6 +1,8 @@
 package com.punyo.nitechvacancyviewer.core.data.auth
 
 import android.content.Context
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.preferencesDataStoreFile
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.punyo.nitechvacancyviewer.core.data.auth.model.UserCredentials
@@ -17,7 +19,10 @@ import java.security.KeyStore
 @RunWith(AndroidJUnit4::class)
 class UserCredentialsLocalDataSourceTest {
     private val context: Context = InstrumentationRegistry.getInstrumentation().targetContext
-    private val dataSource = UserCredentialsLocalDataSource(context)
+    private val dataStore = PreferenceDataStoreFactory.create(
+        produceFile = { context.preferencesDataStoreFile("credentials_test") },
+    )
+    private val dataSource = UserCredentialsLocalDataSource(context, dataStore)
 
     @Before
     fun setUp() {

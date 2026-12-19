@@ -5,7 +5,6 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
-import androidx.datastore.preferences.preferencesDataStore
 import com.google.crypto.tink.Aead
 import com.google.crypto.tink.KeyTemplates
 import com.google.crypto.tink.aead.AeadConfig
@@ -13,6 +12,7 @@ import com.google.crypto.tink.integration.android.AndroidKeysetManager
 import com.google.crypto.tink.integration.android.AndroidKeystoreKmsClient
 import com.punyo.nitechvacancyviewer.core.data.auth.model.EncryptedCredentials
 import com.punyo.nitechvacancyviewer.core.data.auth.model.UserCredentials
+import com.punyo.nitechvacancyviewer.core.data.di.CredentialsDataStore
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.first
 import java.io.IOException
@@ -29,6 +29,7 @@ internal class UserCredentialsLocalDataSource
 @Inject
 constructor(
     @ApplicationContext private val context: Context,
+    @CredentialsDataStore private val dataStore: DataStore<Preferences>,
 ) {
     companion object {
         internal const val KEYSTORE_ALIAS = "UserCredentials"
@@ -40,11 +41,9 @@ constructor(
 
     private val usernamePreference = stringPreferencesKey("username")
     private val passwordPreference = stringPreferencesKey("password")
-    private val Context.dataStore by preferencesDataStore(name = DATASTORE_NAME)
     private var aead: Aead? = null
 
     suspend fun loadCredentials(): UserCredentials? {
-        val dataStore: DataStore<Preferences> = context.dataStore
         val storedCredentials =
             try {
                 val userName = dataStore.data.first()[usernamePreference]
@@ -69,7 +68,6 @@ constructor(
     }
 
     suspend fun saveCredentials(userCredentials: UserCredentials) {
-        val dataStore: DataStore<Preferences> = context.dataStore
         val encryptedCredentials =
             try {
                 encryptCredentials(userCredentials)
@@ -91,7 +89,6 @@ constructor(
     }
 
     suspend fun clearCredentials() {
-        val dataStore: DataStore<Preferences> = context.dataStore
         dataStore.edit { preferences ->
             preferences.remove(usernamePreference)
             preferences.remove(passwordPreference)
