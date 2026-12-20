@@ -95,7 +95,7 @@ jobs:
           printf '%s' "$B64_ENCORDED_KEYSTORE" | base64 --decode > ./app/release.keystore
 
       - name: Generate AAB
-        run: ./gradlew :app:bundleRelease
+        run: ./gradlew :app:bundleRelease --no-configuration-cache
         env:
           RELEASE_KEYSTORE_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
           RELEASE_KEYSTORE_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
