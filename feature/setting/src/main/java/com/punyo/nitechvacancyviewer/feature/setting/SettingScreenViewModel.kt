@@ -1,0 +1,60 @@
+package com.punyo.nitechvacancyviewer.feature.setting
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.punyo.nitechvacancyviewer.core.domain.AuthRepository
+import com.punyo.nitechvacancyviewer.core.domain.RoomRepository
+import com.punyo.nitechvacancyviewer.core.domain.SettingRepository
+import com.punyo.nitechvacancyviewer.core.model.ThemeSettings
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+@HiltViewModel
+class SettingsComponentViewModel
+@Inject
+constructor(
+    private val authRepository: AuthRepository,
+    private val roomRepository: RoomRepository,
+    private val settingRepository: SettingRepository,
+) : ViewModel() {
+    private val state = MutableStateFlow(SettingsComponentUiState())
+    val uiState = state.asStateFlow()
+
+    fun signOut() {
+        viewModelScope.launch {
+            authRepository.signOutAndClearSavedCredentials()
+            roomRepository.clearDB()
+        }
+    }
+
+    fun saveThemeSetting(themeSettings: ThemeSettings) {
+        viewModelScope.launch {
+            settingRepository.saveThemeSetting(themeSettings)
+        }
+    }
+
+    fun showThemePickerDialog() {
+        viewModelScope.launch {
+            state.value =
+                state.value.copy(
+                    showThemePickerDialog = true,
+                    currentTheme = settingRepository.themeSettings.first(),
+                )
+        }
+    }
+
+    fun hideThemePickerDialog() {
+        viewModelScope.launch {
+            state.value = state.value.copy(showThemePickerDialog = false)
+        }
+    }
+}
+
+data class SettingsComponentUiState(
+    val currentTheme: ThemeSettings = ThemeSettings.LIGHT,
+    val showThemePickerDialog: Boolean = false,
+)

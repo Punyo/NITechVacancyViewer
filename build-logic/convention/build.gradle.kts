@@ -50,6 +50,10 @@ gradlePlugin {
             id = libs.plugins.nitech.jvm.library.get().pluginId
             implementationClass = "JvmLibraryConventionPlugin"
         }
+        register("androidFeature") {
+            id = libs.plugins.nitech.android.feature.get().pluginId
+            implementationClass = "AndroidFeatureConventionPlugin"
+        }
     }
 }
 

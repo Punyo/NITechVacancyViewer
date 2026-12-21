@@ -63,15 +63,16 @@ dependencies {
     implementation(projects.core.data)
     implementation(projects.core.designsystem)
 
+    implementation(projects.feature.startup)
+    implementation(projects.feature.main)
+    implementation(projects.feature.setting)
+
     implementation(libs.androidx.activity.compose)
-    implementation(libs.androidx.lifecycle.viewmodel.compose)
-    implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose.android)
     implementation(libs.androidx.navigation.compose)
 
     implementation(libs.play.services.licenses)
     implementation(libs.coil.compose)
-    implementation(libs.accompanist.flowlayout)
     implementation(libs.gson)
     implementation(libs.hilt.android.navigation.compose)
 
