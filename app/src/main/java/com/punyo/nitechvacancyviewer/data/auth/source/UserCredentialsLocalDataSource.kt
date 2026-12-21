@@ -11,7 +11,8 @@ import com.google.crypto.tink.KeyTemplates
 import com.google.crypto.tink.aead.AeadConfig
 import com.google.crypto.tink.integration.android.AndroidKeysetManager
 import com.google.crypto.tink.integration.android.AndroidKeystoreKmsClient
-import com.punyo.nitechvacancyviewer.data.auth.model.UserCredentialsDataModel
+import com.punyo.nitechvacancyviewer.data.dto.EncryptedCredentials
+import com.punyo.nitechvacancyviewer.data.dto.UserCredentials
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.first
 import java.io.IOException
@@ -42,14 +43,14 @@ constructor(
     private val Context.dataStore by preferencesDataStore(name = DATASTORE_NAME)
     private var aead: Aead? = null
 
-    suspend fun loadCredentials(): UserCredentialsDataModel? {
+    suspend fun loadCredentials(): UserCredentials? {
         val dataStore: DataStore<Preferences> = context.dataStore
         val storedCredentials =
             try {
                 val userName = dataStore.data.first()[usernamePreference]
                 val password = dataStore.data.first()[passwordPreference]
                 if (userName == null || password == null) return null
-                UserCredentialsDataModel(userName, password)
+                EncryptedCredentials(userName, password)
             } catch (_: NoSuchElementException) {
                 return null
             }
@@ -67,7 +68,7 @@ constructor(
         }
     }
 
-    suspend fun saveCredentials(userCredentials: UserCredentialsDataModel) {
+    suspend fun saveCredentials(userCredentials: UserCredentials) {
         val dataStore: DataStore<Preferences> = context.dataStore
         val encryptedCredentials =
             try {
@@ -123,22 +124,22 @@ constructor(
     }
 
     @OptIn(ExperimentalEncodingApi::class)
-    private fun encryptCredentials(credential: UserCredentialsDataModel): UserCredentialsDataModel {
+    private fun encryptCredentials(credential: UserCredentials): EncryptedCredentials {
         val aead = obtainAead()
         val encryptedUserName = aead.encrypt(credential.userName.toByteArray(), null)
         val encryptedPassword = aead.encrypt(credential.password.toByteArray(), null)
-        return UserCredentialsDataModel(
+        return EncryptedCredentials(
             Base64.encode(encryptedUserName),
             Base64.encode(encryptedPassword),
         )
     }
 
     @OptIn(ExperimentalEncodingApi::class)
-    private fun decryptCredentials(credential: UserCredentialsDataModel): UserCredentialsDataModel {
+    private fun decryptCredentials(credential: EncryptedCredentials): UserCredentials {
         val aead = obtainAead()
         val decryptedUserName = aead.decrypt(Base64.decode(credential.userName), null)
         val decryptedPassword = aead.decrypt(Base64.decode(credential.password), null)
-        return UserCredentialsDataModel(
+        return UserCredentials(
             decryptedUserName.toString(Charsets.UTF_8),
             decryptedPassword.toString(Charsets.UTF_8),
         )

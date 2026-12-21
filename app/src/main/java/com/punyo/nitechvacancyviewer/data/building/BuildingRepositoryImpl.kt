@@ -2,6 +2,7 @@ package com.punyo.nitechvacancyviewer.data.building
 
 import com.punyo.nitechvacancyviewer.data.building.model.Building
 import com.punyo.nitechvacancyviewer.data.building.source.BuildingLocalDataSource
+import com.punyo.nitechvacancyviewer.data.mapper.toModel
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -12,7 +13,7 @@ constructor(
     private val buildingLocalDatasource: BuildingLocalDataSource,
 ) : BuildingRepository {
     override suspend fun getBuildings(): Array<Building> {
-        val buildingsDataModel = buildingLocalDatasource.getBuildingsDataFromJson()
-        return buildingsDataModel.buildingsData
+        val buildingsJson = buildingLocalDatasource.getBuildingsDataFromJson()
+        return buildingsJson.buildingsData.map { it.toModel() }.toTypedArray()
     }
 }

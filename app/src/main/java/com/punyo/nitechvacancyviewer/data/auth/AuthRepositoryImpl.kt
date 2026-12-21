@@ -2,7 +2,7 @@ package com.punyo.nitechvacancyviewer.data.auth
 
 import android.util.Log
 import com.punyo.nitechvacancyviewer.application.enums.AuthResultStatus
-import com.punyo.nitechvacancyviewer.data.auth.model.UserCredentialsDataModel
+import com.punyo.nitechvacancyviewer.data.dto.UserCredentials
 import com.punyo.nitechvacancyviewer.data.auth.source.AuthNetworkDataSource
 import com.punyo.nitechvacancyviewer.data.auth.source.UserCredentialsLocalDataSource
 import kotlinx.coroutines.CoroutineScope
@@ -19,11 +19,10 @@ class AuthRepositoryImpl
 constructor(
     private val authNetworkDataSource: AuthNetworkDataSource,
     private val userCredentialsLocalDataSource: UserCredentialsLocalDataSource,
+    private val authSession: AuthSession,
 ) : AuthRepository {
-    private var currentUserName: String? = null
-    private var currentPassword: String? = null
-    override var currentToken: String? = null
-        private set
+    override val isSignedIn: Boolean
+        get() = authSession.token != null
 
     override suspend fun signInWithSavedCredentials(): AuthResultStatus {
         userCredentialsLocalDataSource.loadCredentials()?.let {
@@ -38,7 +37,7 @@ constructor(
         val result = acquireToken(userName, password)
         if (result == AuthResultStatus.SUCCESS) {
             userCredentialsLocalDataSource.saveCredentials(
-                UserCredentialsDataModel(userName, password),
+                UserCredentials(userName, password),
             )
         }
         return result
@@ -46,9 +45,7 @@ constructor(
 
     override suspend fun signOutAndClearSavedCredentials() {
         userCredentialsLocalDataSource.clearCredentials()
-        currentToken = null
-        currentUserName = null
-        currentPassword = null
+        authSession.clear()
     }
 
     private suspend fun acquireToken(
@@ -65,9 +62,9 @@ constructor(
                 }
             val result = token.await()
             if (result != null) {
-                currentToken = result
-                currentPassword = password
-                currentUserName = userName
+                authSession.token = result
+                authSession.password = password
+                authSession.userName = userName
                 Log.d("AuthRepository", "Token acquired successfully")
                 return AuthResultStatus.SUCCESS
             }

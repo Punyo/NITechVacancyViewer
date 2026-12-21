@@ -3,7 +3,7 @@ package com.punyo.nitechvacancyviewer.data.auth.source
 import android.content.Context
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.punyo.nitechvacancyviewer.data.auth.model.UserCredentialsDataModel
+import com.punyo.nitechvacancyviewer.data.dto.UserCredentials
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -31,7 +31,7 @@ class UserCredentialsLocalDataSourceTest {
 
     @Test
     fun loadCredentials_returnsNullAndRecovers_whenMasterKeyIsLost() = runBlocking {
-        val credentials = UserCredentialsDataModel("user", "password")
+        val credentials = UserCredentials("user", "password")
         dataSource.saveCredentials(credentials)
         assertEquals(credentials, dataSource.loadCredentials())
 

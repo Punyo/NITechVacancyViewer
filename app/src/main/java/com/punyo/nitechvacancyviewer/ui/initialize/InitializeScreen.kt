@@ -32,8 +32,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.punyo.nitechvacancyviewer.R
+import com.punyo.nitechvacancyviewer.application.enums.FetchFailureReason
 import com.punyo.nitechvacancyviewer.theme.AppTheme
-import com.punyo.nitechvacancyviewer.ui.component.CampusSquareWebViewComponent
 import com.punyo.nitechvacancyviewer.ui.component.LoadingProgressIndicatorComponent
 
 @Composable
@@ -49,40 +49,51 @@ fun InitializeScreen(
         initializeScreenViewModel.initialize()
     }
     LaunchedEffect(key1 = currentState.loadedRoomsDataFromDB) {
-        currentState.loadedRoomsDataFromDB?.let {
-            if (it) {
-                onLoadedRoomsData()
-            } else {
-                if (currentState.signedInWithSavedCredentialsOrAlreadySignedIn != true) {
-                    initializeScreenViewModel.changeAskForSignInDialogVisibility(true)
-                }
-            }
+        if (currentState.loadedRoomsDataFromDB == true) {
+            onLoadedRoomsData()
         }
     }
     LaunchedEffect(key1 = currentState.signedInWithSavedCredentialsOrAlreadySignedIn) {
-        currentState.signedInWithSavedCredentialsOrAlreadySignedIn?.let {
-            if (it) {
-                initializeScreenViewModel.activateCampusSquareWebView()
-            } else {
-                onFailedSignInWithSavedCredentials()
-            }
+        if (currentState.signedInWithSavedCredentialsOrAlreadySignedIn == false) {
+            onFailedSignInWithSavedCredentials()
         }
     }
-    LaunchedEffect(key1 = currentState.loadedRoomsDataFromCampusSquare) {
-        currentState.loadedRoomsDataFromCampusSquare?.let {
-            if (it) {
-                onLoadedRoomsData()
-            } else {
-                initializeScreenViewModel.setErrorMessage(
-                    context.getString(R.string.ERROR_PREFIX_FETCH_FAILED) +
-                        context.getString(
-                            R.string.ERROR_VACANCY_TABLE_LAYOUT_CHANGED,
-                        ),
-                    context.getString(R.string.UI_SNACKBAR_ACTIONLABEL_QUITAPP),
-                ) {
-                    (context as Activity).finish()
-                }
+    LaunchedEffect(key1 = currentState.fetchFailureReason) {
+        currentState.fetchFailureReason?.let { reason ->
+            val message =
+                context.getString(R.string.ERROR_PREFIX_FETCH_FAILED) +
+                    when (reason) {
+                        FetchFailureReason.NetworkUnavailable ->
+                            context.getString(R.string.ERROR_NOT_CONNECTED_TO_NITECH_NETWORK)
+
+                        is FetchFailureReason.HttpError ->
+                            if (reason.statusCode == 503) {
+                                context.getString(R.string.ERROR_HTTP_503)
+                            } else {
+                                context.getString(R.string.ERROR_HTTP_OTHERS).format(reason.statusCode)
+                            }
+
+                        FetchFailureReason.LayoutChanged ->
+                            context.getString(R.string.ERROR_VACANCY_TABLE_LAYOUT_CHANGED)
+                    }
+            when (reason) {
+                FetchFailureReason.NetworkUnavailable ->
+                    initializeScreenViewModel.setErrorMessage(
+                        message,
+                        context.getString(R.string.UI_SNACKBAR_ACTIONLABEL_RETRY),
+                    ) {
+                        initializeScreenViewModel.initialize()
+                    }
+
+                else ->
+                    initializeScreenViewModel.setErrorMessage(
+                        message,
+                        context.getString(R.string.UI_SNACKBAR_ACTIONLABEL_QUITAPP),
+                    ) {
+                        (context as Activity).finish()
+                    }
             }
+            initializeScreenViewModel.consumeFetchFailure()
         }
     }
     LaunchedEffect(key1 = currentState.errorMessage) {
@@ -112,52 +123,6 @@ fun InitializeScreen(
                 initializeScreenViewModel.changeAskForSignInDialogVisibility(false)
                 initializeScreenViewModel.tryToSignInWithSavedCredentials()
             },
-        )
-    }
-    if (currentState.isActivatedCampusSquareWebView) {
-        CampusSquareWebViewComponent(
-            onGetReservationTableHTML = { html ->
-                initializeScreenViewModel.tryToLoadRoomsDataFromHTML(html)
-            },
-            onReceivedError = { webView, _ ->
-                initializeScreenViewModel.setErrorMessage(
-                    context.getString(R.string.ERROR_PREFIX_FETCH_FAILED) +
-                        context.getString(
-                            R.string.ERROR_NOT_CONNECTED_TO_NITECH_NETWORK,
-                        ),
-                    context.getString(R.string.UI_SNACKBAR_ACTIONLABEL_RETRY),
-                ) {
-                    webView?.reload()
-                }
-            },
-            onReceivedHttpError = { _, error ->
-                val statusCode = error?.statusCode
-                statusCode?.let {
-                    if (it == 503) {
-                        initializeScreenViewModel.setErrorMessage(
-                            context.getString(R.string.ERROR_PREFIX_FETCH_FAILED) +
-                                context.getString(
-                                    R.string.ERROR_HTTP_503,
-                                ),
-                            context.getString(R.string.UI_SNACKBAR_ACTIONLABEL_QUITAPP),
-                        ) {
-                            (context as Activity).finish()
-                        }
-                    } else {
-                        initializeScreenViewModel.setErrorMessage(
-                            context.getString(R.string.ERROR_PREFIX_FETCH_FAILED) +
-                                context
-                                    .getString(
-                                        R.string.ERROR_HTTP_OTHERS,
-                                    ).format(statusCode),
-                            context.getString(R.string.UI_SNACKBAR_ACTIONLABEL_QUITAPP),
-                        ) {
-                            (context as Activity).finish()
-                        }
-                    }
-                }
-            },
-            sso4cookie = initializeScreenViewModel.getCurrentToken()!!,
         )
     }
     Scaffold(snackbarHost = {
