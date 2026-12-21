@@ -1,12 +1,11 @@
 package com.punyo.nitechvacancyviewer.ui.initialize
 
-import android.content.Context
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.punyo.nitechvacancyviewer.application.enums.AuthResultStatus
-import com.punyo.nitechvacancyviewer.data.auth.AuthRepositoryImpl
-import com.punyo.nitechvacancyviewer.data.room.RoomRepositoryImpl
+import com.punyo.nitechvacancyviewer.data.auth.AuthRepository
+import com.punyo.nitechvacancyviewer.data.room.RoomRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -20,9 +19,8 @@ import javax.inject.Inject
 class InitializeScreenViewModel
 @Inject
 constructor(
-    private val applicationContext: Context,
-    private val roomRepository: RoomRepositoryImpl,
-    private val authRepository: AuthRepositoryImpl,
+    private val roomRepository: RoomRepository,
+    private val authRepository: AuthRepository,
 ) : ViewModel() {
     private val state = MutableStateFlow(InitializeScreenUiState())
     val uiState: StateFlow<InitializeScreenUiState> = state.asStateFlow()
@@ -41,7 +39,7 @@ constructor(
     private fun tryToLoadSavedRoomsData() {
         viewModelScope.launch(Dispatchers.IO) {
             val date = LocalDate.now()
-            if (roomRepository.isRoomsDataExist(applicationContext, date)) {
+            if (roomRepository.isRoomsDataExist(date)) {
                 state.value = state.value.copy(loadedRoomsDataFromDB = true)
             } else {
                 state.value = state.value.copy(loadedRoomsDataFromDB = false)
@@ -52,7 +50,7 @@ constructor(
     fun tryToSignInWithSavedCredentials() {
         if (authRepository.currentToken == null) {
             viewModelScope.launch {
-                val result = authRepository.signInWithSavedCredentials(applicationContext)
+                val result = authRepository.signInWithSavedCredentials()
                 if (result == AuthResultStatus.SUCCESS) {
                     state.value =
                         state.value.copy(signedInWithSavedCredentialsOrAlreadySignedIn = true)
@@ -74,7 +72,7 @@ constructor(
         viewModelScope.launch {
             val date = LocalDate.now()
             runCatching {
-                roomRepository.saveToDBFromHTML(applicationContext, html, date)
+                roomRepository.saveToDBFromHTML(html, date)
             }.onSuccess {
                 state.value = state.value.copy(loadedRoomsDataFromCampusSquare = true)
             }.onFailure {

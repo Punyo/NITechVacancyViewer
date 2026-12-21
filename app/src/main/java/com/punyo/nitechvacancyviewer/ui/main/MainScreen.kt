@@ -19,26 +19,26 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.integerResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.NavHostController
 import com.punyo.nitechvacancyviewer.R
+import com.punyo.nitechvacancyviewer.data.room.model.Room
 import com.punyo.nitechvacancyviewer.theme.AppTheme
 import com.punyo.nitechvacancyviewer.ui.buildingvacancy.BuildingVacancyScreen
 import com.punyo.nitechvacancyviewer.ui.component.LoadingProgressIndicatorComponent
-import com.punyo.nitechvacancyviewer.ui.navigation.ScreenDestinations
 import com.punyo.nitechvacancyviewer.ui.roomreservation.RoomReservationScreen
-import com.punyo.nitechvacancyviewer.ui.setting.SettingScreen
 import kotlinx.coroutines.delay
 
 @Composable
 fun MainScreen(
     modifier: Modifier = Modifier,
-    navHostController: NavHostController,
+    onRequireInitialization: () -> Unit,
+    onNavigateToRoomVacancy: (buildingName: String, rooms: Array<Room>) -> Unit,
+    onNavigateToReservationTable: (room: Room) -> Unit,
+    settingContent: @Composable (Modifier) -> Unit,
     mainScreenViewModel: MainScreenViewModel = hiltViewModel(),
 ) {
     val currentState by mainScreenViewModel.uiState.collectAsStateWithLifecycle()
@@ -65,6 +65,11 @@ fun MainScreen(
             delay(vacancyUpdateInterval)
         }
     }
+    LaunchedEffect(key1 = currentState.isTodayRoomsDataNotFoundOnDB) {
+        if (currentState.isTodayRoomsDataNotFoundOnDB) {
+            onRequireInitialization()
+        }
+    }
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         topBar = { MainScreenAppBar(currentNavTitle = navbarLabels[currentState.currentNavIndex]) },
@@ -88,7 +93,7 @@ fun MainScreen(
                 0 ->
                     BuildingVacancyScreen(
                         modifier = modifier.padding(innerPadding),
-                        navHostController = navHostController,
+                        onNavigateToRoomVacancy = onNavigateToRoomVacancy,
                         onRefreshVacancy = { mainScreenViewModel.onRefreshVacancy(pullToRefreshDelay) },
                         isRefreshVacancy = currentState.isRefreshVacancy,
                         lastVacancyRefreshTimeString = mainScreenViewModel.getLastUpdateTimeString(),
@@ -98,21 +103,14 @@ fun MainScreen(
                 1 ->
                     RoomReservationScreen(
                         modifier = modifier.padding(innerPadding),
-                        navHostController = navHostController,
                         roomsData = currentState.roomsData!!,
+                        onNavigateToReservationTable = onNavigateToReservationTable,
                     )
 
-                2 ->
-                    SettingScreen(
-                        modifier = modifier.padding(innerPadding),
-                        navHostController = navHostController,
-                    )
+                2 -> settingContent(modifier.padding(innerPadding))
             }
         } else {
             LoadingProgressIndicatorComponent()
-        }
-        if (currentState.isTodayRoomsDataNotFoundOnDB) {
-            navHostController.navigate(ScreenDestinations.Initialize.name)
         }
     }
 }
@@ -138,7 +136,12 @@ fun MainScreenAppBar(
 @Composable
 fun LightModePreview() {
     AppTheme {
-        MainScreen(navHostController = NavHostController(LocalContext.current))
+        MainScreen(
+            onRequireInitialization = {},
+            onNavigateToRoomVacancy = { _, _ -> },
+            onNavigateToReservationTable = {},
+            settingContent = {},
+        )
     }
 }
 
@@ -146,6 +149,11 @@ fun LightModePreview() {
 @Composable
 fun DarkModePreview() {
     AppTheme {
-        MainScreen(navHostController = NavHostController(LocalContext.current))
+        MainScreen(
+            onRequireInitialization = {},
+            onNavigateToRoomVacancy = { _, _ -> },
+            onNavigateToReservationTable = {},
+            settingContent = {},
+        )
     }
 }

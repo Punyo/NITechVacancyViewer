@@ -15,4 +15,7 @@ buildscript {
     dependencies {
         classpath(libs.oss.licenses.plugin)
     }
+    configurations.classpath {
+        resolutionStrategy.force("com.google.protobuf:protobuf-java:3.25.5")
+    }
 }

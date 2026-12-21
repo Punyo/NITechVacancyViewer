@@ -6,9 +6,14 @@ import retrofit2.converter.gson.GsonConverterFactory
 import java.io.IOException
 import java.security.AccessControlException
 import java.time.Duration
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlin.jvm.Throws
 
-class AuthNetworkDataSource {
+@Singleton
+class AuthNetworkDataSource
+@Inject
+constructor() {
     private val retrofit =
         Retrofit
             .Builder()

@@ -7,24 +7,32 @@ import com.punyo.nitechvacancyviewer.data.room.model.LectureRoomDao
 import com.punyo.nitechvacancyviewer.data.room.model.LectureRoomDatabase
 import com.punyo.nitechvacancyviewer.data.room.model.LectureRoomEntity
 import com.punyo.nitechvacancyviewer.data.room.model.Room
-import com.punyo.nitechvacancyviewer.data.room.model.RoomsDataModel
+import com.punyo.nitechvacancyviewer.data.room.model.DailyRooms
+import dagger.hilt.android.qualifiers.ApplicationContext
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Element
 import java.time.DateTimeException
 import java.time.LocalDate
 import java.time.LocalDateTime
+import javax.inject.Inject
+import javax.inject.Singleton
 
-class RoomLocalDataSource {
+@Singleton
+class RoomLocalDataSource
+@Inject
+constructor(
+    @ApplicationContext private val context: Context,
+) {
     private lateinit var db: LectureRoomDatabase
     private lateinit var roomDao: LectureRoomDao
-    var loadedRoomsData: RoomsDataModel? = null
+    var loadedRoomsData: DailyRooms? = null
         private set
 
-    suspend fun getDemoRoomsData(applicationContext: Context): RoomsDataModel {
+    suspend fun getDemoRoomsData(): DailyRooms {
         roomDao =
             androidx.room.Room
                 .databaseBuilder(
-                    applicationContext,
+                    context,
                     LectureRoomDatabase::class.java,
                     "lecture_room.db",
                 ).createFromAsset("lecture_room.db")
@@ -41,16 +49,15 @@ class RoomLocalDataSource {
                 )
             rooms.add(Room(roomDisplayName, eventsInfo))
         }
-        return RoomsDataModel(rooms.toTypedArray(), LocalDate.now())
+        return DailyRooms(rooms.toTypedArray(), LocalDate.now())
     }
 
     suspend fun saveOneWeekRoomsDataToDBFromHTML(
-        applicationContext: Context,
         html: String,
         date: LocalDate,
         overwriteOldRoomsData: Boolean = true,
     ) {
-        initializeDB(applicationContext)
+        initializeDB()
         val lectureRooms = mutableListOf<LectureRoomEntity>()
         for (i in 0..6) {
             val roomsData = extractRoomsDataModelFromHTML(html, i, date)
@@ -71,24 +78,18 @@ class RoomLocalDataSource {
         }
     }
 
-    suspend fun clearDB(applicationContext: Context) {
-        initializeDB(applicationContext)
+    suspend fun clearDB() {
+        initializeDB()
         roomDao.deleteAll()
     }
 
-    suspend fun isRoomsDataExist(
-        applicationContext: Context,
-        date: LocalDate,
-    ): Boolean {
-        initializeDB(applicationContext)
+    suspend fun isRoomsDataExist(date: LocalDate): Boolean {
+        initializeDB()
         return roomDao.isDataExistByDate(date.toString()) > 0
     }
 
-    suspend fun loadFromDB(
-        applicationContext: Context,
-        date: LocalDate,
-    ) {
-        initializeDB(applicationContext)
+    suspend fun loadFromDB(date: LocalDate) {
+        initializeDB()
         val acquiredData = roomDao.getByDate(date.toString())
         if (acquiredData.isNotEmpty()) {
             val rooms: MutableList<Room> = mutableListOf()
@@ -104,18 +105,18 @@ class RoomLocalDataSource {
                     ),
                 )
             }
-            loadedRoomsData = RoomsDataModel(rooms.toTypedArray(), date)
+            loadedRoomsData = DailyRooms(rooms.toTypedArray(), date)
         } else {
             throw NullPointerException("No data found for the given date")
         }
     }
 
-    private fun initializeDB(applicationContext: Context) {
+    private fun initializeDB() {
         if (this::db.isInitialized.not() || this::roomDao.isInitialized.not()) {
             db =
                 androidx.room.Room
                     .databaseBuilder(
-                        applicationContext,
+                        context,
                         LectureRoomDatabase::class.java,
                         "lecture_room",
                     ).build()
@@ -127,7 +128,7 @@ class RoomLocalDataSource {
         html: String,
         row: Int,
         earliestDayOfData: LocalDate,
-    ): RoomsDataModel {
+    ): DailyRooms {
         val rooms: MutableList<Room> = mutableListOf()
         val table: Element =
             Jsoup.parse(html).getElementsByClass("kyuko-shisetsu-nofixed")[row]
@@ -154,7 +155,7 @@ class RoomLocalDataSource {
             }
             rooms.add(Room(roomDisplayName, events.toTypedArray()))
         }
-        return RoomsDataModel(rooms.toTypedArray(), earliestDayOfData.plusDays(row.toLong()))
+        return DailyRooms(rooms.toTypedArray(), earliestDayOfData.plusDays(row.toLong()))
     }
 
     private fun parseTime(time: String): LocalDateTime? =
