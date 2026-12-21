@@ -18,11 +18,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.punyo.nitechvacancyviewer.R
 import com.punyo.nitechvacancyviewer.application.enums.RoomVacancyStatus
 import com.punyo.nitechvacancyviewer.data.room.model.EventInfo
 import com.punyo.nitechvacancyviewer.data.room.model.Room
+import com.punyo.nitechvacancyviewer.data.room.model.currentEventAt
+import com.punyo.nitechvacancyviewer.data.room.model.vacancyAt
 import com.punyo.nitechvacancyviewer.theme.AppTheme
 import com.punyo.nitechvacancyviewer.ui.component.TopAppBarWithBackArrowComponent
 import java.time.LocalDateTime
@@ -32,7 +33,6 @@ fun RoomVacancyScreen(
     buildingName: String,
     onBackPressed: () -> Unit = {},
     rooms: Array<Room>,
-    roomVacancyScreenViewModel: RoomVacancyScreenViewModel = viewModel(),
 ) {
     val currentTime = LocalDateTime.now()
 
@@ -41,12 +41,6 @@ fun RoomVacancyScreen(
         rooms = rooms,
         currentTime = currentTime,
         onBackPressed = onBackPressed,
-        getRoomVacancy = { room, time ->
-            roomVacancyScreenViewModel.getRoomVacancy(room, time)
-        },
-        getCurrentEvent = { room, time ->
-            roomVacancyScreenViewModel.getCurrentEvent(room, time)
-        },
     )
 }
 
@@ -56,8 +50,6 @@ private fun RoomVacancyScreenInternal(
     rooms: Array<Room>,
     currentTime: LocalDateTime,
     onBackPressed: () -> Unit = {},
-    getRoomVacancy: (Room, LocalDateTime) -> RoomVacancyStatus = { _, _ -> RoomVacancyStatus.VACANT },
-    getCurrentEvent: (Room, LocalDateTime) -> EventInfo? = { _, _ -> null },
 ) {
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -75,7 +67,7 @@ private fun RoomVacancyScreenInternal(
                 .verticalScroll(rememberScrollState()),
         ) {
             rooms.forEachIndexed { index, room ->
-                val roomVacancyStatus = getRoomVacancy(room, currentTime)
+                val roomVacancyStatus = room.vacancyAt(currentTime)
                 ListItem(
                     headlineContent = {
                         Text(
@@ -108,7 +100,7 @@ private fun RoomVacancyScreenInternal(
                                 RoomVacancyStatus.VACANT -> stringResource(id = R.string.UI_LISTITEM_TEXT_VACANT)
                                 RoomVacancyStatus.OCCUPY ->
                                     stringResource(id = R.string.UI_LISTITEM_TEXT_OCCUPY).format(
-                                        getCurrentEvent(room, currentTime)?.eventDescription ?: "",
+                                        room.currentEventAt(currentTime)?.eventDescription ?: "",
                                     )
                             },
                         )
@@ -153,20 +145,6 @@ private fun RoomVacancyScreen() {
             buildingName = "建物の名称",
             rooms = rooms,
             currentTime = currentTime,
-            getRoomVacancy = { room, time ->
-                val isTimeWithinEvent =
-                    room.eventsInfo.any { eventTime ->
-                        if (eventTime.start == null || eventTime.end == null) return@any true
-                        time.isAfter(eventTime.start) && time.isBefore(eventTime.end)
-                    }
-                if (isTimeWithinEvent) RoomVacancyStatus.OCCUPY else RoomVacancyStatus.VACANT
-            },
-            getCurrentEvent = { room, time ->
-                room.eventsInfo.find {
-                    it.start != null && it.end != null &&
-                        time.isAfter(it.start) && time.isBefore(it.end)
-                } ?: room.eventsInfo.find { it.start == null || it.end == null }
-            },
         )
     }
 }

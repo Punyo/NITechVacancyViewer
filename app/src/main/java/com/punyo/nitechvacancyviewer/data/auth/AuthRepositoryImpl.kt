@@ -1,8 +1,6 @@
 package com.punyo.nitechvacancyviewer.data.auth
 
-import android.content.Context
 import android.util.Log
-import androidx.datastore.core.IOException
 import com.punyo.nitechvacancyviewer.application.enums.AuthResultStatus
 import com.punyo.nitechvacancyviewer.data.auth.model.UserCredentialsDataModel
 import com.punyo.nitechvacancyviewer.data.auth.source.AuthNetworkDataSource
@@ -10,9 +8,12 @@ import com.punyo.nitechvacancyviewer.data.auth.source.UserCredentialsLocalDataSo
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
+import java.io.IOException
 import java.security.AccessControlException
 import javax.inject.Inject
+import javax.inject.Singleton
 
+@Singleton
 class AuthRepositoryImpl
 @Inject
 constructor(
@@ -21,32 +22,30 @@ constructor(
 ) : AuthRepository {
     private var currentUserName: String? = null
     private var currentPassword: String? = null
-    var currentToken: String? = null
+    override var currentToken: String? = null
         private set
 
-    override suspend fun signInWithSavedCredentials(context: Context): AuthResultStatus {
-        userCredentialsLocalDataSource.loadCredentials(context)?.let {
+    override suspend fun signInWithSavedCredentials(): AuthResultStatus {
+        userCredentialsLocalDataSource.loadCredentials()?.let {
             return acquireToken(it.userName, it.password)
         } ?: return AuthResultStatus.CREDENTIALS_NOT_FOUND
     }
 
     override suspend fun signIn(
-        context: Context,
         userName: String,
         password: String,
     ): AuthResultStatus {
         val result = acquireToken(userName, password)
         if (result == AuthResultStatus.SUCCESS) {
             userCredentialsLocalDataSource.saveCredentials(
-                context,
                 UserCredentialsDataModel(userName, password),
             )
         }
         return result
     }
 
-    override suspend fun signOutAndClearSavedCredentials(context: Context) {
-        userCredentialsLocalDataSource.clearCredentials(context)
+    override suspend fun signOutAndClearSavedCredentials() {
+        userCredentialsLocalDataSource.clearCredentials()
         currentToken = null
         currentUserName = null
         currentPassword = null

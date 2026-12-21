@@ -9,22 +9,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation.NavHostController
 import com.punyo.nitechvacancyviewer.R
-import com.punyo.nitechvacancyviewer.application.GsonInstance
 import com.punyo.nitechvacancyviewer.data.room.model.Room
 
 @Composable
 fun RoomReservationScreen(
     modifier: Modifier = Modifier,
     roomsData: Array<Room>,
-    navHostController: NavHostController,
-    roomReservationViewModel: RoomReservationViewModel = viewModel(),
+    onNavigateToReservationTable: (room: Room) -> Unit,
 ) {
-    val navigationRoute = stringResource(R.string.UI_NAVHOST_COMPOSABLE_RESERVATIONTABLESCREEN)
-    val navigationParam1 =
-        stringResource(R.string.UI_NAVHOST_COMPOSABLE_RESERVATIONTABLESCREEN_PARAMETER1)
     LazyColumn(modifier = modifier.fillMaxSize()) {
         items(roomsData.size) { index ->
             val room = roomsData[index]
@@ -32,12 +25,7 @@ fun RoomReservationScreen(
             ListItem(
                 modifier =
                 Modifier.clickable {
-                    navHostController.navigate(
-                        navigationRoute.replace(
-                            "{$navigationParam1}",
-                            GsonInstance.gson.toJson(room),
-                        ),
-                    )
+                    onNavigateToReservationTable(room)
                 },
                 headlineContent = { Text(text = room.roomDisplayName) },
                 supportingContent = {

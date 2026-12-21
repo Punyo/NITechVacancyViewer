@@ -16,6 +16,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import com.punyo.nitechvacancyviewer.R
+import com.punyo.nitechvacancyviewer.application.CommonDateTimeFormater
+import com.punyo.nitechvacancyviewer.data.room.model.EventInfo
 import com.punyo.nitechvacancyviewer.data.room.model.Room
 
 @Composable
@@ -62,4 +64,11 @@ fun ReservationTableScreen(
             }
         }
     }
+}
+
+private fun EventInfo.getStartAndEndString(): String {
+    val formatter = CommonDateTimeFormater.formatter
+    val startStr = start?.format(formatter) ?: "不明"
+    val endStr = end?.format(formatter) ?: "不明"
+    return "$startStr ～ $endStr"
 }

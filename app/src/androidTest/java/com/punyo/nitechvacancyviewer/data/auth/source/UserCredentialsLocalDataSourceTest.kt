@@ -17,7 +17,7 @@ import java.security.KeyStore
 @RunWith(AndroidJUnit4::class)
 class UserCredentialsLocalDataSourceTest {
     private val context: Context = InstrumentationRegistry.getInstrumentation().targetContext
-    private val dataSource = UserCredentialsLocalDataSource()
+    private val dataSource = UserCredentialsLocalDataSource(context)
 
     @Before
     fun setUp() {
@@ -32,25 +32,25 @@ class UserCredentialsLocalDataSourceTest {
     @Test
     fun loadCredentials_returnsNullAndRecovers_whenMasterKeyIsLost() = runBlocking {
         val credentials = UserCredentialsDataModel("user", "password")
-        dataSource.saveCredentials(context, credentials)
-        assertEquals(credentials, dataSource.loadCredentials(context))
+        dataSource.saveCredentials(credentials)
+        assertEquals(credentials, dataSource.loadCredentials())
 
         // 機種変更などで Android Keystore の master key だけを失った状態を再現する
         deleteMasterKey()
         clearAeadCache()
 
-        assertNull(dataSource.loadCredentials(context))
+        assertNull(dataSource.loadCredentials())
         assertTrue(keysetPreferences().all.isEmpty())
 
         // keyset が破棄されているため、保存し直すと新しい master key で復号できる
-        dataSource.saveCredentials(context, credentials)
-        assertEquals(credentials, dataSource.loadCredentials(context))
+        dataSource.saveCredentials(credentials)
+        assertEquals(credentials, dataSource.loadCredentials())
     }
 
     private fun clearKeyset() {
         keysetPreferences().edit().clear().commit()
         deleteMasterKey()
-        runBlocking { dataSource.clearCredentials(context) }
+        runBlocking { dataSource.clearCredentials() }
     }
 
     private fun keysetPreferences() =
