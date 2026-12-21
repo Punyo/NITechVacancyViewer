@@ -2,9 +2,9 @@ package com.punyo.nitechvacancyviewer.ui.signin
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.punyo.nitechvacancyviewer.application.enums.AuthResultStatus
-import com.punyo.nitechvacancyviewer.data.auth.AuthRepository
-import com.punyo.nitechvacancyviewer.data.room.RoomRepository
+import com.punyo.nitechvacancyviewer.core.domain.AuthRepository
+import com.punyo.nitechvacancyviewer.core.domain.AuthResultStatus
+import com.punyo.nitechvacancyviewer.core.domain.RoomRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

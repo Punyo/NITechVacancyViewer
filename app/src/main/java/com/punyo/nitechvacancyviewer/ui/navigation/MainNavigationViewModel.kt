@@ -2,7 +2,7 @@ package com.punyo.nitechvacancyviewer.ui.navigation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.punyo.nitechvacancyviewer.data.setting.SettingRepository
+import com.punyo.nitechvacancyviewer.core.domain.SettingRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn

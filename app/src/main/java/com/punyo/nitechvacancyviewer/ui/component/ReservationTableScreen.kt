@@ -17,8 +17,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import com.punyo.nitechvacancyviewer.R
 import com.punyo.nitechvacancyviewer.application.CommonDateTimeFormater
-import com.punyo.nitechvacancyviewer.data.room.model.EventInfo
-import com.punyo.nitechvacancyviewer.data.room.model.Room
+import com.punyo.nitechvacancyviewer.core.model.EventInfo
+import com.punyo.nitechvacancyviewer.core.model.Room
 
 @Composable
 fun ReservationTableScreen(

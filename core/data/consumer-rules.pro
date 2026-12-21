@@ -1,0 +1,1 @@
+-keep class com.punyo.nitechvacancyviewer.core.data.*.model.** { *; }
