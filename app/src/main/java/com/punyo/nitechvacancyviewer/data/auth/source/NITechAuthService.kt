@@ -1,6 +1,6 @@
 package com.punyo.nitechvacancyviewer.data.auth.source
 
-import com.punyo.nitechvacancyviewer.data.auth.model.AuthDataModel
+import com.punyo.nitechvacancyviewer.data.dto.AuthResponse
 import retrofit2.Response
 import retrofit2.http.Header
 import retrofit2.http.POST
@@ -14,5 +14,5 @@ interface NITechAuthService {
         @Header("X-NoSession") noSession: Boolean = true,
         @Query("authIndexType") authIndexType: String = "service",
         @Query("authIndexValue") authIndexValue: String = "mfaService",
-    ): Response<AuthDataModel>
+    ): Response<AuthResponse>
 }

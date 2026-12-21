@@ -1,92 +1,62 @@
 package com.punyo.nitechvacancyviewer.ui.initialize
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.punyo.nitechvacancyviewer.application.enums.AuthResultStatus
-import com.punyo.nitechvacancyviewer.data.auth.AuthRepository
-import com.punyo.nitechvacancyviewer.data.room.RoomRepository
+import com.punyo.nitechvacancyviewer.application.enums.FetchFailureReason
+import com.punyo.nitechvacancyviewer.domain.InitializeResult
+import com.punyo.nitechvacancyviewer.domain.InitializeRoomsDataUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import java.time.LocalDate
 import javax.inject.Inject
 
 @HiltViewModel
 class InitializeScreenViewModel
 @Inject
 constructor(
-    private val roomRepository: RoomRepository,
-    private val authRepository: AuthRepository,
+    private val initializeRoomsDataUseCase: InitializeRoomsDataUseCase,
 ) : ViewModel() {
     private val state = MutableStateFlow(InitializeScreenUiState())
     val uiState: StateFlow<InitializeScreenUiState> = state.asStateFlow()
 
     fun initialize() {
-        checkAlreadySignedIn()
-        tryToLoadSavedRoomsData()
+        invoke()
     }
 
-    private fun checkAlreadySignedIn() {
-        if (authRepository.currentToken != null) {
-            state.value = state.value.copy(signedInWithSavedCredentialsOrAlreadySignedIn = true)
-        }
-    }
+    private fun invoke(trySavedCredentials: Boolean = false) {
+        state.value = state.value.copy(fetchFailureReason = null)
+        viewModelScope.launch {
+            when (val result = initializeRoomsDataUseCase(trySavedCredentials)) {
+                InitializeResult.LoadedFromLocal,
+                InitializeResult.LoadedFromRemote,
+                -> state.value = state.value.copy(loadedRoomsDataFromDB = true)
 
-    private fun tryToLoadSavedRoomsData() {
-        viewModelScope.launch(Dispatchers.IO) {
-            val date = LocalDate.now()
-            if (roomRepository.isRoomsDataExist(date)) {
-                state.value = state.value.copy(loadedRoomsDataFromDB = true)
-            } else {
-                state.value = state.value.copy(loadedRoomsDataFromDB = false)
+                InitializeResult.SignInRequired ->
+                    state.value = state.value.copy(showAskForSignInDialog = true)
+
+                is InitializeResult.SignInFailed ->
+                    state.value =
+                        state.value.copy(signedInWithSavedCredentialsOrAlreadySignedIn = false)
+
+                is InitializeResult.FetchFailed ->
+                    state.value = state.value.copy(fetchFailureReason = result.reason)
             }
         }
     }
 
     fun tryToSignInWithSavedCredentials() {
-        if (authRepository.currentToken == null) {
-            viewModelScope.launch {
-                val result = authRepository.signInWithSavedCredentials()
-                if (result == AuthResultStatus.SUCCESS) {
-                    state.value =
-                        state.value.copy(signedInWithSavedCredentialsOrAlreadySignedIn = true)
-                } else {
-                    state.value =
-                        state.value.copy(signedInWithSavedCredentialsOrAlreadySignedIn = false)
-                }
-            }
-        } else {
-            state.value = state.value.copy(signedInWithSavedCredentialsOrAlreadySignedIn = true)
-        }
-    }
-
-    fun activateCampusSquareWebView() {
-        state.value = state.value.copy(isActivatedCampusSquareWebView = true)
-    }
-
-    fun tryToLoadRoomsDataFromHTML(html: String) {
-        viewModelScope.launch {
-            val date = LocalDate.now()
-            runCatching {
-                roomRepository.saveToDBFromHTML(html, date)
-            }.onSuccess {
-                state.value = state.value.copy(loadedRoomsDataFromCampusSquare = true)
-            }.onFailure {
-                Log.e("RoomLocalDatasource", it.stackTraceToString())
-                state.value = state.value.copy(loadedRoomsDataFromCampusSquare = false)
-            }
-        }
+        invoke(trySavedCredentials = true)
     }
 
     fun changeAskForSignInDialogVisibility(visible: Boolean) {
         state.value = state.value.copy(showAskForSignInDialog = visible)
     }
 
-    fun getCurrentToken(): String? = authRepository.currentToken
+    fun consumeFetchFailure() {
+        state.value = state.value.copy(fetchFailureReason = null)
+    }
 
     fun currentErrorShowed() {
         state.value = state.value.copy(errorMessage = null)
@@ -111,8 +81,7 @@ data class ErrorMessage(
 data class InitializeScreenUiState(
     val signedInWithSavedCredentialsOrAlreadySignedIn: Boolean? = null,
     val loadedRoomsDataFromDB: Boolean? = null,
-    val loadedRoomsDataFromCampusSquare: Boolean? = null,
-    val isActivatedCampusSquareWebView: Boolean = false,
+    val fetchFailureReason: FetchFailureReason? = null,
     val showAskForSignInDialog: Boolean = false,
     val errorMessage: ErrorMessage? = null,
 )
