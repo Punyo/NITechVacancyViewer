@@ -6,8 +6,8 @@ import com.punyo.nitechvacancyviewer.core.data.room.model.EventInfoJson
 import com.punyo.nitechvacancyviewer.core.data.room.model.LectureRoomDao
 import com.punyo.nitechvacancyviewer.core.data.room.model.LectureRoomDatabase
 import com.punyo.nitechvacancyviewer.core.data.room.model.LectureRoomEntity
-import com.punyo.nitechvacancyviewer.core.model.DailyRooms
-import com.punyo.nitechvacancyviewer.core.model.Room
+import com.punyo.nitechvacancyviewer.core.model.LectureRoom
+import com.punyo.nitechvacancyviewer.core.model.DailySchedule
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.time.LocalDate
 import javax.inject.Inject
@@ -21,10 +21,10 @@ constructor(
 ) {
     private lateinit var db: LectureRoomDatabase
     private lateinit var roomDao: LectureRoomDao
-    var loadedRoomsData: DailyRooms? = null
+    var loadedRoomsData: DailySchedule? = null
         private set
 
-    suspend fun getDemoRoomsData(): DailyRooms {
+    suspend fun getDemoRoomsData(): DailySchedule {
         roomDao =
             androidx.room.Room
                 .databaseBuilder(
@@ -35,31 +35,31 @@ constructor(
                 .build()
                 .lectureRoomDao()
         val acquiredData = roomDao.getAll()
-        val rooms: MutableList<Room> = mutableListOf()
+        val rooms: MutableList<LectureRoom> = mutableListOf()
         for (data in acquiredData) {
             val roomDisplayName = data.roomDisplayName
-            val eventsInfo =
+            val events =
                 DataGson.gson
                     .fromJson(
                         data.eventsInfoJSON.replace(data.monthDay, LocalDate.now().toString()),
                         Array<EventInfoJson>::class.java,
                     ).map { it.toModel() }
                     .toTypedArray()
-            rooms.add(Room(roomDisplayName, eventsInfo))
+            rooms.add(LectureRoom(roomDisplayName, events))
         }
-        return DailyRooms(rooms.toTypedArray(), LocalDate.now())
+        return DailySchedule(rooms.toTypedArray(), LocalDate.now())
     }
 
-    suspend fun saveOneWeekRoomsDataToDB(dailyRooms: List<DailyRooms>) {
+    suspend fun saveOneWeekRoomsDataToDB(dailyRooms: List<DailySchedule>) {
         initializeDB()
         val lectureRooms = mutableListOf<LectureRoomEntity>()
         for (roomsData in dailyRooms) {
-            roomsData.rooms.forEach { room: Room ->
+            roomsData.rooms.forEach { room: LectureRoom ->
                 lectureRooms.add(
                     LectureRoomEntity(
                         monthDay = roomsData.date.toString(),
-                        roomDisplayName = room.roomDisplayName,
-                        eventsInfoJSON = DataGson.gson.toJson(room.eventsInfo.map { it.toJson() }.toTypedArray()),
+                        roomDisplayName = room.displayName,
+                        eventsInfoJSON = DataGson.gson.toJson(room.events.map { it.toJson() }.toTypedArray()),
                     ),
                 )
             }
@@ -81,12 +81,12 @@ constructor(
         initializeDB()
         val acquiredData = roomDao.getByDate(date.toString())
         if (acquiredData.isNotEmpty()) {
-            val rooms: MutableList<Room> = mutableListOf()
+            val rooms: MutableList<LectureRoom> = mutableListOf()
             acquiredData.forEach { entity ->
                 rooms.add(
-                    Room(
-                        roomDisplayName = entity.roomDisplayName,
-                        eventsInfo =
+                    LectureRoom(
+                        displayName = entity.roomDisplayName,
+                        events =
                         DataGson.gson
                             .fromJson(
                                 entity.eventsInfoJSON,
@@ -96,7 +96,7 @@ constructor(
                     ),
                 )
             }
-            loadedRoomsData = DailyRooms(rooms.toTypedArray(), date)
+            loadedRoomsData = DailySchedule(rooms.toTypedArray(), date)
         } else {
             throw NullPointerException("No data found for the given date")
         }

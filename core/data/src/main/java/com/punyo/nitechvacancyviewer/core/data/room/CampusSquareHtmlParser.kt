@@ -1,8 +1,8 @@
 package com.punyo.nitechvacancyviewer.core.data.room
 
-import com.punyo.nitechvacancyviewer.core.model.DailyRooms
-import com.punyo.nitechvacancyviewer.core.model.EventInfo
-import com.punyo.nitechvacancyviewer.core.model.Room
+import com.punyo.nitechvacancyviewer.core.model.DailySchedule
+import com.punyo.nitechvacancyviewer.core.model.RoomEvent
+import com.punyo.nitechvacancyviewer.core.model.LectureRoom
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Element
 import java.time.DateTimeException
@@ -18,14 +18,14 @@ constructor() {
     fun parse(
         html: String,
         earliestDayOfData: LocalDate,
-    ): List<DailyRooms> = (0..6).map { row -> extractDailyRoomsFromHtml(html, row, earliestDayOfData) }
+    ): List<DailySchedule> = (0..6).map { row -> extractDailyScheduleFromHtml(html, row, earliestDayOfData) }
 
-    private fun extractDailyRoomsFromHtml(
+    private fun extractDailyScheduleFromHtml(
         html: String,
         row: Int,
         earliestDayOfData: LocalDate,
-    ): DailyRooms {
-        val rooms: MutableList<Room> = mutableListOf()
+    ): DailySchedule {
+        val rooms: MutableList<LectureRoom> = mutableListOf()
         val table: Element =
             Jsoup.parse(html).getElementsByClass("kyuko-shisetsu-nofixed")[row]
         val tableBody: Element = table.getElementsByTag("tbody").first()!!
@@ -37,21 +37,21 @@ constructor() {
                     .getElementsByAttributeValue("valign", "top")
                     .first()!!
                     .getElementsByClass("kyuko-shi-jugyo")
-            val events: MutableList<EventInfo> = mutableListOf()
+            val events: MutableList<RoomEvent> = mutableListOf()
             eventsData.forEach { event ->
                 val eventStrings = event.text().split("　")
                 val eventTimes = eventStrings[0].split("-")
                 events.add(
-                    EventInfo(
+                    RoomEvent(
                         start = parseTime(eventTimes[0])?.plusDays(row.toLong()),
                         end = parseTime(eventTimes[1])?.plusDays(row.toLong()),
-                        eventDescription = eventStrings[1],
+                        description = eventStrings[1],
                     ),
                 )
             }
-            rooms.add(Room(roomDisplayName, events.toTypedArray()))
+            rooms.add(LectureRoom(roomDisplayName, events.toTypedArray()))
         }
-        return DailyRooms(rooms.toTypedArray(), earliestDayOfData.plusDays(row.toLong()))
+        return DailySchedule(rooms.toTypedArray(), earliestDayOfData.plusDays(row.toLong()))
     }
 
     private fun parseTime(time: String): LocalDateTime? =

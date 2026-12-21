@@ -10,28 +10,28 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.punyo.nitechvacancyviewer.feature.main.R
-import com.punyo.nitechvacancyviewer.core.model.Room
+import com.punyo.nitechvacancyviewer.core.model.LectureRoom
 
 @Composable
 fun RoomReservationScreen(
     modifier: Modifier = Modifier,
-    roomsData: Array<Room>,
-    onNavigateToReservationTable: (room: Room) -> Unit,
+    roomsData: Array<LectureRoom>,
+    onNavigateToReservationTable: (room: LectureRoom) -> Unit,
 ) {
     LazyColumn(modifier = modifier.fillMaxSize()) {
         items(roomsData.size) { index ->
             val room = roomsData[index]
-            val eventsInfo = room.eventsInfo
+            val events = room.events
             ListItem(
                 modifier =
                 Modifier.clickable {
                     onNavigateToReservationTable(room)
                 },
-                headlineContent = { Text(text = room.roomDisplayName) },
+                headlineContent = { Text(text = room.displayName) },
                 supportingContent = {
-                    if (eventsInfo.isNotEmpty()) {
+                    if (events.isNotEmpty()) {
                         Text(
-                            text = stringResource(R.string.UI_LISTITEM_TEXT_RESERVATION_NUM).format(eventsInfo.size),
+                            text = stringResource(R.string.UI_LISTITEM_TEXT_RESERVATION_NUM).format(events.size),
                         )
                     } else {
                         Text(text = stringResource(R.string.UI_LISTITEM_TEXT_NO_RESERVATION))

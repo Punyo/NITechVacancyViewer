@@ -24,7 +24,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.punyo.nitechvacancyviewer.core.model.Room
+import com.punyo.nitechvacancyviewer.core.model.LectureRoom
 import com.punyo.nitechvacancyviewer.core.designsystem.theme.AppTheme
 import com.punyo.nitechvacancyviewer.feature.main.buildingvacancy.BuildingVacancyScreen
 import com.punyo.nitechvacancyviewer.core.designsystem.component.LoadingProgressIndicatorComponent
@@ -35,8 +35,8 @@ import kotlinx.coroutines.delay
 fun MainScreen(
     modifier: Modifier = Modifier,
     onRequireInitialization: () -> Unit,
-    onNavigateToRoomVacancy: (buildingName: String, rooms: Array<Room>) -> Unit,
-    onNavigateToReservationTable: (room: Room) -> Unit,
+    onNavigateToRoomVacancy: (buildingName: String, rooms: Array<LectureRoom>) -> Unit,
+    onNavigateToReservationTable: (room: LectureRoom) -> Unit,
     settingContent: @Composable (Modifier) -> Unit,
     mainScreenViewModel: MainScreenViewModel = hiltViewModel(),
 ) {
