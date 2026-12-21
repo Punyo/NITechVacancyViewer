@@ -2,9 +2,9 @@ package com.punyo.nitechvacancyviewer.ui.initialize
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.punyo.nitechvacancyviewer.application.enums.FetchFailureReason
-import com.punyo.nitechvacancyviewer.domain.InitializeResult
-import com.punyo.nitechvacancyviewer.domain.InitializeRoomsDataUseCase
+import com.punyo.nitechvacancyviewer.core.domain.FetchFailureReason
+import com.punyo.nitechvacancyviewer.core.domain.InitializeResult
+import com.punyo.nitechvacancyviewer.core.domain.InitializeRoomsDataUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

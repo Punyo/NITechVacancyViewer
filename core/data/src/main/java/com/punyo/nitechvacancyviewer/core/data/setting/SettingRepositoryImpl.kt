@@ -1,0 +1,22 @@
+package com.punyo.nitechvacancyviewer.core.data.setting
+
+import com.punyo.nitechvacancyviewer.core.domain.SettingRepository
+import com.punyo.nitechvacancyviewer.core.model.ThemeSettings
+import kotlinx.coroutines.flow.Flow
+import javax.inject.Inject
+import javax.inject.Singleton
+
+@Singleton
+internal class SettingRepositoryImpl
+@Inject
+constructor(
+    private val settingLocalDataSource: SettingLocalDataSource,
+) : SettingRepository {
+    override val themeSettings: Flow<ThemeSettings> by lazy {
+        settingLocalDataSource.loadThemeSetting()
+    }
+
+    override suspend fun saveThemeSetting(themeSettings: ThemeSettings) {
+        settingLocalDataSource.saveThemeSetting(themeSettings)
+    }
+}

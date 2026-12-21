@@ -1,7 +1,6 @@
 plugins {
     alias(libs.plugins.nitech.android.application)
     alias(libs.plugins.nitech.hilt)
-    alias(libs.plugins.nitech.android.room)
     alias(libs.plugins.google.android.gms.oss.licenses.plugin)
 }
 
@@ -44,6 +43,7 @@ android {
             versionNameSuffix = "-debug"
         }
         create("staging") {
+            matchingFallbacks += listOf("release")
             optimization {
                 enable = true
             }
@@ -58,21 +58,21 @@ android {
 }
 
 dependencies {
+    implementation(projects.core.model)
+    implementation(projects.core.domain)
+    implementation(projects.core.data)
+    implementation(projects.core.designsystem)
+
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.datastore.preferences)
-    implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose.android)
     implementation(libs.androidx.navigation.compose)
 
     implementation(libs.play.services.licenses)
     implementation(libs.coil.compose)
-    implementation(libs.tink.android)
     implementation(libs.accompanist.flowlayout)
-    implementation(libs.jsoup)
-    implementation(libs.retrofit)
-    implementation(libs.converter.gson)
+    implementation(libs.gson)
     implementation(libs.hilt.android.navigation.compose)
 
     testImplementation(libs.junit)

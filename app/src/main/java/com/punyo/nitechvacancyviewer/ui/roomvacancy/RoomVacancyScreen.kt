@@ -19,12 +19,12 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.punyo.nitechvacancyviewer.R
-import com.punyo.nitechvacancyviewer.application.enums.RoomVacancyStatus
-import com.punyo.nitechvacancyviewer.data.room.model.EventInfo
-import com.punyo.nitechvacancyviewer.data.room.model.Room
-import com.punyo.nitechvacancyviewer.data.room.model.currentEventAt
-import com.punyo.nitechvacancyviewer.data.room.model.vacancyAt
-import com.punyo.nitechvacancyviewer.theme.AppTheme
+import com.punyo.nitechvacancyviewer.core.model.RoomVacancyStatus
+import com.punyo.nitechvacancyviewer.core.model.EventInfo
+import com.punyo.nitechvacancyviewer.core.model.Room
+import com.punyo.nitechvacancyviewer.core.model.currentEventAt
+import com.punyo.nitechvacancyviewer.core.model.vacancyAt
+import com.punyo.nitechvacancyviewer.core.designsystem.theme.AppTheme
 import com.punyo.nitechvacancyviewer.ui.component.TopAppBarWithBackArrowComponent
 import java.time.LocalDateTime
 

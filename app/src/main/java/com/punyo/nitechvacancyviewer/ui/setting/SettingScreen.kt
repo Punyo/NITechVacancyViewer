@@ -46,8 +46,8 @@ import androidx.core.net.toUri
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.google.android.gms.oss.licenses.OssLicensesMenuActivity
 import com.punyo.nitechvacancyviewer.R
-import com.punyo.nitechvacancyviewer.data.setting.model.ThemeSettings
-import com.punyo.nitechvacancyviewer.theme.AppTheme
+import com.punyo.nitechvacancyviewer.core.model.ThemeSettings
+import com.punyo.nitechvacancyviewer.core.designsystem.theme.AppTheme
 
 @Composable
 fun SettingScreen(
