@@ -1,0 +1,18 @@
+<resources>
+    <string name="UI_LISTITEM_TEXT_OCCUPY">使用中：%s</string>
+    <string name="UI_LISTITEM_TEXT_VACANT">空室</string>
+    <string name="UI_LISTITEM_TEXT_NO_RESERVATION">予約なし</string>
+    <string name="UI_LISTITEM_TEXT_RESERVATION_NUM">%d件の予約</string>
+    <string name="UI_TEXT_NO_RESERVATION">予約がありません</string>
+    <string name="BUILDING_1">1号館</string>
+    <string name="BUILDING_2">2号館</string>
+    <string name="BUILDING_12">12号館</string>
+    <string name="BUILDING_23">23号館</string>
+    <string name="BUILDING_51">51号館</string>
+    <string name="BUILDING_52">52号館</string>
+    <string name="BUILDING_NITECHHALL">NITech Hall</string>
+    <string name="UI_CARD_TEXT_VACANTANDMAXROOMS">空室：%d/%d[部屋]</string>
+    <string name="UI_NAVIGATIONBARITEM_TEXT_HOME">ホーム</string>
+    <string name="UI_NAVIGATIONBARITEM_TEXT_RESERVATION">今日の予約状況</string>
+    <string name="UI_NAVIGATIONBARITEM_TEXT_SETTINGS">設定</string>
+</resources>

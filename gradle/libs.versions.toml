@@ -29,7 +29,6 @@ ktlint = "12.1.2"
 
 
 [libraries]
-accompanist-flowlayout = { module = "com.google.accompanist:accompanist-flowlayout", version = "0.36.0" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastorePreferences" }
 androidx-lifecycle-viewmodel-compose = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "lifecycleRuntimeKtx" }
@@ -86,3 +85,4 @@ nitech-android-room = { id = "com.punyo.nitechvacancyviewer.android.room" }
 nitech-android-library = { id = "com.punyo.nitechvacancyviewer.android.library" }
 nitech-android-library-compose = { id = "com.punyo.nitechvacancyviewer.android.library.compose" }
 nitech-jvm-library = { id = "com.punyo.nitechvacancyviewer.jvm.library" }
+nitech-android-feature = { id = "com.punyo.nitechvacancyviewer.android.feature" }
