@@ -3,7 +3,7 @@ package com.punyo.nitechvacancyviewer.feature.main
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.punyo.nitechvacancyviewer.core.domain.RoomRepository
-import com.punyo.nitechvacancyviewer.core.model.Room
+import com.punyo.nitechvacancyviewer.core.model.LectureRoom
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -59,5 +59,5 @@ data class MainScreenUiState(
     val isRefreshVacancy: Boolean = false,
     val isTodayRoomsDataNotFoundOnDB: Boolean = false,
     val lastVacancyUpdateTime: LocalDateTime? = null,
-    val roomsData: Array<Room>? = null,
+    val roomsData: Array<LectureRoom>? = null,
 )

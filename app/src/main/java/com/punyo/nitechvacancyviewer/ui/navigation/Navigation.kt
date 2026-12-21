@@ -13,7 +13,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.punyo.nitechvacancyviewer.core.model.Room
+import com.punyo.nitechvacancyviewer.core.model.LectureRoom
 import com.punyo.nitechvacancyviewer.core.model.ThemeSettings
 import com.punyo.nitechvacancyviewer.core.designsystem.theme.AppTheme
 import com.punyo.nitechvacancyviewer.feature.main.roomreservation.ReservationTableScreen
@@ -133,7 +133,7 @@ fun MainNavigation(
                 RoomVacancyScreen(
                     buildingName = buildingName,
                     onBackPressed = { navController.popBackStack() },
-                    rooms = NavGson.gson.fromJson(roomVacancy, Array<Room>::class.java),
+                    rooms = NavGson.gson.fromJson(roomVacancy, Array<LectureRoom>::class.java),
                 )
             }
             composable(
@@ -149,7 +149,7 @@ fun MainNavigation(
                     backStackEntry.arguments?.getString(RESERVATION_TABLE_SCREEN_ARG_ROOM_DATA)
 
                 ReservationTableScreen(
-                    roomData = NavGson.gson.fromJson(roomData, Room::class.java),
+                    roomData = NavGson.gson.fromJson(roomData, LectureRoom::class.java),
                     onBackPressed = { navController.popBackStack() },
                 )
             }
