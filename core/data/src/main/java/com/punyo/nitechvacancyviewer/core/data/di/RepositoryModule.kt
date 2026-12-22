@@ -12,24 +12,19 @@ import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
-import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
 abstract class RepositoryModule {
     @Binds
-    @Singleton
     internal abstract fun bindBuildingRepository(buildingRepositoryImpl: BuildingRepositoryImpl): BuildingRepository
 
     @Binds
-    @Singleton
     internal abstract fun bindAuthRepository(authRepositoryImpl: AuthRepositoryImpl): AuthRepository
 
     @Binds
-    @Singleton
     internal abstract fun bindRoomRepository(roomRepositoryImpl: RoomRepositoryImpl): RoomRepository
 
     @Binds
-    @Singleton
     internal abstract fun bindSettingRepository(settingRepositoryImpl: SettingRepositoryImpl): SettingRepository
 }

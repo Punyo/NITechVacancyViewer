@@ -3,9 +3,7 @@ package com.punyo.nitechvacancyviewer.core.data.building
 import com.punyo.nitechvacancyviewer.core.domain.BuildingRepository
 import com.punyo.nitechvacancyviewer.core.model.Building
 import javax.inject.Inject
-import javax.inject.Singleton
 
-@Singleton
 internal class BuildingRepositoryImpl
 @Inject
 constructor(
