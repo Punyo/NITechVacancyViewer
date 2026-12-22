@@ -9,9 +9,7 @@ import java.time.DateTimeException
 import java.time.LocalDate
 import java.time.LocalDateTime
 import javax.inject.Inject
-import javax.inject.Singleton
 
-@Singleton
 internal class CampusSquareHtmlParser
 @Inject
 constructor() {

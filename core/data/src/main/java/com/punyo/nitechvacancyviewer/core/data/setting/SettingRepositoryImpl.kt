@@ -4,9 +4,7 @@ import com.punyo.nitechvacancyviewer.core.domain.SettingRepository
 import com.punyo.nitechvacancyviewer.core.model.ThemeSettings
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
-import javax.inject.Singleton
 
-@Singleton
 internal class SettingRepositoryImpl
 @Inject
 constructor(
