@@ -80,7 +80,4 @@
 
 ##---------------End: proguard configuration for Gson  ----------
 
--keep class com.punyo.nitechvacancyviewer.data.room.model.** { *; }
--keep class com.punyo.nitechvacancyviewer.data.building.model.** { *; }
--keep class com.punyo.nitechvacancyviewer.data.auth.model.** { *; }
--keep class com.punyo.nitechvacancyviewer.data.setting.model.** { *; }
+-keep class com.punyo.nitechvacancyviewer.core.model.** { *; }

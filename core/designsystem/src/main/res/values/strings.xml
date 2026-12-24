@@ -1,0 +1,3 @@
+<resources>
+    <string name="UI_LAZYVERTICALGRID_TEXT_LASTUPDATETIME">最終更新：%s\n60秒おきに自動更新されます</string>
+</resources>

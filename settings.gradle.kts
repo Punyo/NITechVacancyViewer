@@ -1,4 +1,5 @@
 pluginManagement {
+    includeBuild("build-logic")
     repositories {
         google {
             content {
@@ -29,4 +30,12 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "NITechVacancyViewer"
+enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 include(":app")
+include(":core:model")
+include(":core:domain")
+include(":core:data")
+include(":core:designsystem")
+include(":feature:startup")
+include(":feature:main")
+include(":feature:setting")

@@ -3,83 +3,201 @@ name: Release
 on:
   workflow_dispatch:
     inputs:
-      version_name:
-        description: 'versionName'
-        required: true
+      whats_new:
+        description: 'Release notes for ja-JP (<= 500 chars). Leave empty to use whatsnew/whatsnew-ja-JP.'
+        required: false
+        type: string
+        default: ''
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  create-release-pr:
+  build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      version_name: ${{ steps.version.outputs.version_name }}
+      version_code: ${{ steps.version.outputs.version_code }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - id: version
+        name: Read and validate version from gradle.properties
+        shell: bash
+        run: |
+          version_name=$(grep '^APP_VERSION_NAME=' gradle.properties | head -n1 | cut -d= -f2- | tr -d '\r')
+          version_code=$(grep '^APP_VERSION_CODE=' gradle.properties | head -n1 | cut -d= -f2- | tr -d '\r')
+
+          if [[ ! "$version_name" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::APP_VERSION_NAME ('$version_name') must match SemVer format X.Y.Z"
+            exit 1
+          fi
+          if [[ ! "$version_code" =~ ^[1-9][0-9]*$ ]]; then
+            echo "::error::APP_VERSION_CODE ('$version_code') must be a positive integer"
+            exit 1
+          fi
+
+          echo "version_name=$version_name" >> "$GITHUB_OUTPUT"
+          echo "version_code=$version_code" >> "$GITHUB_OUTPUT"
+
+      - name: Check existing version tag
+        shell: bash
+        env:
+          VERSION_NAME: ${{ steps.version.outputs.version_name }}
+        run: |
+          status=0
+          git ls-remote --exit-code --tags origin "refs/tags/v${VERSION_NAME}" >/dev/null 2>&1 || status=$?
+          if [ "$status" -eq 0 ]; then
+            echo "::error::Tag v${VERSION_NAME} already exists"
+            exit 1
+          elif [ "$status" -ne 2 ]; then
+            echo "::error::Failed to query remote tags (exit code: $status)"
+            exit 1
+          fi
+
+      - name: Prepare and validate release notes
+        shell: bash
+        env:
+          WHATS_NEW_INPUT: ${{ inputs.whats_new }}
+        run: |
+          if [ -n "$WHATS_NEW_INPUT" ]; then
+            printf '%s\n' "$WHATS_NEW_INPUT" > whatsnew/whatsnew-ja-JP
+          fi
+          if [ ! -f whatsnew/whatsnew-ja-JP ]; then
+            echo "::error::whatsnew/whatsnew-ja-JP does not exist"
+            exit 1
+          fi
+          python3 - <<'PY'
+          from pathlib import Path
+          text = Path("whatsnew/whatsnew-ja-JP").read_text(encoding="utf-8").rstrip("\r\n")
+          if not text.strip():
+              raise SystemExit("::error::Release notes (ja-JP) must not be empty")
+          if len(text) > 500:
+              raise SystemExit(f"::error::Release notes exceed 500 characters ({len(text)} chars)")
+          PY
+
+      - uses: ./.github/actions/setup-gradle-jdk
+
+      - name: Decode Keystore
+        shell: bash
+        env:
+          B64_ENCORDED_KEYSTORE: ${{ secrets.B64_ENCORDED_KEYSTORE }}
+        run: |
+          if [ -z "$B64_ENCORDED_KEYSTORE" ]; then
+            echo "::error::B64_ENCORDED_KEYSTORE secret is empty"
+            exit 1
+          fi
+          printf '%s' "$B64_ENCORDED_KEYSTORE" | base64 --decode > ./app/release.keystore
+
+      - name: Generate AAB
+        run: ./gradlew :app:bundleRelease --no-configuration-cache
+        env:
+          RELEASE_KEYSTORE_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
+          RELEASE_KEYSTORE_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          RELEASE_KEYSTORE_ALIAS: ${{ secrets.KEY_ALIAS }}
+
+      - name: Remove Keystore
+        if: always()
+        run: rm -f ./app/release.keystore
+
+      - name: Upload AAB and mapping.txt
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-v${{ steps.version.outputs.version_name }}
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            app/build/outputs/bundle/release/app-release.aab
+            app/build/outputs/mapping/release/mapping.txt
+
+      - name: Write release summary
+        shell: bash
+        env:
+          VERSION_NAME: ${{ steps.version.outputs.version_name }}
+          VERSION_CODE: ${{ steps.version.outputs.version_code }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          {
+            echo "### Release Summary"
+            echo ""
+            echo "| Item | Value |"
+            echo "| --- | --- |"
+            echo "| versionName | \`$VERSION_NAME\` |"
+            echo "| versionCode | \`$VERSION_CODE\` |"
+            echo "| track | \`production\` (\`completed\`) |"
+            echo "| commit | \`$COMMIT_SHA\` |"
+            echo ""
+            echo "#### whatsnew (ja-JP)"
+            echo ""
+            cat whatsnew/whatsnew-ja-JP
+            echo ""
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    permissions:
+      contents: write
     env:
-      SOURCE_BRANCH: ${{ github.ref_name }}
-      VERSION_NAME: ${{ inputs.version_name }}
+      VERSION_NAME: ${{ needs.build.outputs.version_name }}
+      VERSION_CODE: ${{ needs.build.outputs.version_code }}
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          ref: ${{ github.sha }}
 
-      - name: Configure git user
+      - name: Prepare release notes
+        shell: bash
+        env:
+          WHATS_NEW_INPUT: ${{ inputs.whats_new }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-
-      - name: Fetch source branch and master
-        run: |
-          git fetch origin "+refs/heads/master:refs/remotes/origin/master" "+refs/heads/$SOURCE_BRANCH:refs/remotes/origin/$SOURCE_BRANCH"
-
-      - name: Compute next versionCode
-        run: |
-          old_code=$(git show origin/master:gradle.properties | grep '^APP_VERSION_CODE=' | cut -d= -f2)
-          if [ -z "$old_code" ]; then
-            echo "::error::no APP_VERSION_CODE in gradle.properties on master"
-            exit 1
+          if [ -n "$WHATS_NEW_INPUT" ]; then
+            printf '%s\n' "$WHATS_NEW_INPUT" > whatsnew/whatsnew-ja-JP
           fi
-          echo "NEW_VERSION_CODE=$((old_code + 1))" >> "$GITHUB_ENV"
 
-      - name: Collect merged PR URLs
+      - name: Download AAB and mapping.txt
+        uses: actions/download-artifact@v8
+        with:
+          name: release-v${{ needs.build.outputs.version_name }}
+
+      - name: Upload AAB to Google Play
+        uses: r0adkll/upload-google-play@v1.1.5
+        id: uploadAAB
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.SERVICE_ACCOUNT_JSON }}
+          packageName: com.punyo.nitechvacancyviewer
+          releaseFiles: bundle/release/app-release.aab
+          tracks: production
+          status: completed
+          whatsNewDirectory: whatsnew/
+          mappingFile: mapping/release/mapping.txt
+
+      - name: Create version tag and GitHub Release
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: v${{ needs.build.outputs.version_name }}
+          TARGET_SHA: ${{ github.sha }}
         run: |
-          base=$(git merge-base origin/master "origin/$SOURCE_BRANCH")
-          > pr-urls.txt
-          git log "$base..origin/$SOURCE_BRANCH" --first-parent --merges --format='%H' | while read -r sha; do
-            gh api "repos/{owner}/{repo}/commits/$sha/pulls" \
-              --jq '.[] | select(.head.ref | startswith("sync/") | not) | .html_url' \
-              >> pr-urls.txt
-          done
-
-      - name: Create release branch
-        run: |
-          git checkout -b "release/v$VERSION_NAME" "origin/$SOURCE_BRANCH"
-          sed -i \
-            -e "s/^APP_VERSION_CODE=.*/APP_VERSION_CODE=$NEW_VERSION_CODE/" \
-            -e "s/^APP_VERSION_NAME=.*/APP_VERSION_NAME=$VERSION_NAME/" \
-            gradle.properties
-          git add gradle.properties
-          git commit -m "chore: versionCode/versionNameを更新"
-          git push origin "release/v$VERSION_NAME"
-
-      - name: Build release PR body
-        run: |
+          whats_new="$(cat whatsnew/whatsnew-ja-JP)"
+          release_notes="$(printf '## whatsnew\n\n%s' "$whats_new")"
+          release_url=$(gh release create "$TAG" \
+            --target "$TARGET_SHA" \
+            --title "$TAG (versionCode: $VERSION_CODE)" \
+            --notes "$release_notes" \
+            --generate-notes)
           {
-            echo "## 投入内容"
-            cat pr-urls.txt
+            echo "### Deployed to Google Play"
             echo ""
-            echo "## whatsnew"
-            cat whatsnew/whatsnew-ja-JP
-          } > release-pr-body.md
-
-      - name: Create release PR
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh pr create \
-            --base master \
-            --head "release/v$VERSION_NAME" \
-            --title "Release v$VERSION_NAME" \
-            --body-file release-pr-body.md
+            echo "- Tag: \`$TAG\`"
+            echo "- versionCode: \`$VERSION_CODE\`"
+            echo "- Track: \`production\` (\`completed\`)"
+            echo "- Release: $release_url"
+          } >> "$GITHUB_STEP_SUMMARY"

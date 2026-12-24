@@ -1,0 +1,10 @@
+package com.punyo.nitechvacancyviewer.core.domain
+
+import com.punyo.nitechvacancyviewer.core.model.ThemeSettings
+import kotlinx.coroutines.flow.Flow
+
+interface SettingRepository {
+    val themeSettings: Flow<ThemeSettings>
+
+    suspend fun saveThemeSetting(themeSettings: ThemeSettings)
+}

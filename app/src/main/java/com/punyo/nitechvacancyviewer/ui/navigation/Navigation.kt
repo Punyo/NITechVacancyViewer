@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
@@ -14,23 +13,38 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.punyo.nitechvacancyviewer.R
-import com.punyo.nitechvacancyviewer.application.GsonInstance
-import com.punyo.nitechvacancyviewer.data.room.model.Room
-import com.punyo.nitechvacancyviewer.data.setting.model.ThemeSettings
-import com.punyo.nitechvacancyviewer.theme.AppTheme
-import com.punyo.nitechvacancyviewer.ui.component.ReservationTableScreen
-import com.punyo.nitechvacancyviewer.ui.initialize.InitializeScreen
-import com.punyo.nitechvacancyviewer.ui.main.MainScreen
-import com.punyo.nitechvacancyviewer.ui.roomvacancy.RoomVacancyScreen
-import com.punyo.nitechvacancyviewer.ui.signin.SignInScreen
+import com.punyo.nitechvacancyviewer.core.model.LectureRoom
+import com.punyo.nitechvacancyviewer.core.model.ThemeSettings
+import com.punyo.nitechvacancyviewer.core.designsystem.theme.AppTheme
+import com.punyo.nitechvacancyviewer.feature.main.roomreservation.ReservationTableScreen
+import com.punyo.nitechvacancyviewer.feature.startup.initialize.InitializeScreen
+import com.punyo.nitechvacancyviewer.feature.main.MainScreen
+import com.punyo.nitechvacancyviewer.feature.main.roomvacancy.RoomVacancyScreen
+import com.punyo.nitechvacancyviewer.feature.setting.SettingScreen
+import com.punyo.nitechvacancyviewer.feature.startup.signin.SignInScreen
+
+const val ROOM_VACANCY_SCREEN_ROUTE = "RoomVacancyScreen/{buildingName}/{roomsData}"
+const val ROOM_VACANCY_SCREEN_ARG_BUILDING_NAME = "buildingName"
+const val ROOM_VACANCY_SCREEN_ARG_ROOMS_DATA = "roomsData"
+const val RESERVATION_TABLE_SCREEN_ROUTE = "ReservationTableScreen/{roomData}"
+const val RESERVATION_TABLE_SCREEN_ARG_ROOM_DATA = "roomData"
+
+fun roomVacancyScreenRoute(
+    buildingName: String,
+    roomsData: String,
+): String =
+    ROOM_VACANCY_SCREEN_ROUTE
+        .replace("{$ROOM_VACANCY_SCREEN_ARG_BUILDING_NAME}", buildingName)
+        .replace("{$ROOM_VACANCY_SCREEN_ARG_ROOMS_DATA}", roomsData)
+
+fun reservationTableScreenRoute(roomData: String): String =
+    RESERVATION_TABLE_SCREEN_ROUTE.replace("{$RESERVATION_TABLE_SCREEN_ARG_ROOM_DATA}", roomData)
 
 @Composable
 fun MainNavigation(
     navController: NavHostController = rememberNavController(),
     navigationViewModel: MainNavigationViewModel = hiltViewModel(),
 ) {
-    val context = LocalContext.current
     val themeSettings by navigationViewModel.currentTheme.collectAsStateWithLifecycle()
     val isDarkTheme =
         when (themeSettings) {
@@ -73,47 +87,69 @@ fun MainNavigation(
                 })
             }
             composable(ScreenDestinations.Main.name) {
-                MainScreen(navHostController = navController)
+                MainScreen(
+                    onRequireInitialization = {
+                        navController.navigate(ScreenDestinations.Initialize.name)
+                    },
+                    onNavigateToRoomVacancy = { buildingName, rooms ->
+                        navController.navigate(
+                            roomVacancyScreenRoute(buildingName, NavGson.gson.toJson(rooms)),
+                        )
+                    },
+                    onNavigateToReservationTable = { room ->
+                        navController.navigate(
+                            reservationTableScreenRoute(NavGson.gson.toJson(room)),
+                        )
+                    },
+                    settingContent = { modifier ->
+                        SettingScreen(
+                            modifier,
+                            onSignedOut = {
+                                navController.navigate(ScreenDestinations.SignIn.name)
+                            },
+                        )
+                    },
+                )
             }
             composable(
-                route = context.getString(R.string.UI_NAVHOST_COMPOSABLE_ROOMVACANCYSCREEN),
+                route = ROOM_VACANCY_SCREEN_ROUTE,
                 arguments =
                 listOf(
-                    navArgument(context.getString(R.string.UI_NAVHOST_COMPOSABLE_ROOMVACANCYSCREEN_PARAMETER1)) {
+                    navArgument(ROOM_VACANCY_SCREEN_ARG_BUILDING_NAME) {
                         type = NavType.StringType
                     },
-                    navArgument(context.getString(R.string.UI_NAVHOST_COMPOSABLE_ROOMVACANCYSCREEN_PARAMETER2)) {
+                    navArgument(ROOM_VACANCY_SCREEN_ARG_ROOMS_DATA) {
                         type = NavType.StringType
                     },
                 ),
             ) { backStackEntry ->
                 val buildingName =
-                    backStackEntry.arguments?.getString(context.getString(R.string.UI_NAVHOST_COMPOSABLE_ROOMVACANCYSCREEN_PARAMETER1))
+                    backStackEntry.arguments?.getString(ROOM_VACANCY_SCREEN_ARG_BUILDING_NAME)
                         ?: ""
                 val roomVacancy =
-                    backStackEntry.arguments?.getString(context.getString(R.string.UI_NAVHOST_COMPOSABLE_ROOMVACANCYSCREEN_PARAMETER2))
+                    backStackEntry.arguments?.getString(ROOM_VACANCY_SCREEN_ARG_ROOMS_DATA)
                         ?: ""
 
                 RoomVacancyScreen(
                     buildingName = buildingName,
                     onBackPressed = { navController.popBackStack() },
-                    rooms = GsonInstance.gson.fromJson(roomVacancy, Array<Room>::class.java),
+                    rooms = NavGson.gson.fromJson(roomVacancy, Array<LectureRoom>::class.java),
                 )
             }
             composable(
-                route = context.getString(R.string.UI_NAVHOST_COMPOSABLE_RESERVATIONTABLESCREEN),
+                route = RESERVATION_TABLE_SCREEN_ROUTE,
                 arguments =
                 listOf(
-                    navArgument(context.getString(R.string.UI_NAVHOST_COMPOSABLE_RESERVATIONTABLESCREEN_PARAMETER1)) {
+                    navArgument(RESERVATION_TABLE_SCREEN_ARG_ROOM_DATA) {
                         type = NavType.StringType
                     },
                 ),
             ) { backStackEntry ->
                 val roomData =
-                    backStackEntry.arguments?.getString(context.getString(R.string.UI_NAVHOST_COMPOSABLE_RESERVATIONTABLESCREEN_PARAMETER1))
+                    backStackEntry.arguments?.getString(RESERVATION_TABLE_SCREEN_ARG_ROOM_DATA)
 
                 ReservationTableScreen(
-                    roomData = GsonInstance.gson.fromJson(roomData, Room::class.java),
+                    roomData = NavGson.gson.fromJson(roomData, LectureRoom::class.java),
                     onBackPressed = { navController.popBackStack() },
                 )
             }

@@ -1,0 +1,39 @@
+package com.punyo.nitechvacancyviewer.core.model
+
+import java.time.LocalDateTime
+
+fun RoomEvent.occupiesAt(time: LocalDateTime): Boolean =
+    start == null || end == null || (time.isAfter(start) && time.isBefore(end))
+
+fun LectureRoom.vacancyAt(time: LocalDateTime): VacancyStatus =
+    if (events.any { it.occupiesAt(time) }) VacancyStatus.OCCUPY else VacancyStatus.VACANT
+
+fun LectureRoom.currentEventAt(time: LocalDateTime): RoomEvent? =
+    events.find {
+        it.start != null && it.end != null &&
+            time.isAfter(it.start) && time.isBefore(it.end)
+    } ?: events.find { it.start == null || it.end == null }
+
+fun LectureRoom.nextEventAfter(now: LocalDateTime): NextEventResult {
+    val nextEvent =
+        events
+            .filter { event ->
+                event.start != null && now.isBefore(event.start)
+            }.minByOrNull { it.start!! }
+    return when {
+        nextEvent != null -> {
+            val diff =
+                nextEvent.start!!.toLocalTime().toSecondOfDay() - now.toLocalTime().toSecondOfDay()
+            NextEventResult.Known(diff / 60)
+        }
+
+        events.any { it.start == null } -> NextEventResult.Unknown
+        else -> NextEventResult.None
+    }
+}
+
+fun Array<LectureRoom>.vacantCountAt(time: LocalDateTime): UInt =
+    filter { room ->
+        room.vacancyAt(time) == VacancyStatus.VACANT
+    }.size
+        .toUInt()
