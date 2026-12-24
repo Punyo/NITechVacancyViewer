@@ -1,6 +1,6 @@
 # NITechVacancyViewer
 
-名古屋工業大学の講義室予約状況を取得して端末内に保存し、ログイン操作を挟まずに空き講義室や建物別の空室数を確認できるAndroidアプリです。
+名古屋工業大学の講義室予約状況を取得して端末内に保存し、取得済みのデータがあれば、ログイン操作を挟まずに空き講義室や建物別の空室数を確認できるAndroidアプリです。
 
 <p>
   <img src="https://punyo.github.io/works/nitechvacancyviewer/featuregraphic1.png" alt="NITechSearch 紹介画像 1" width="48%">
@@ -70,5 +70,5 @@ flowchart TD
 
 ## ドキュメント
 
-- [開発ドキュメントと設計ルールの索引](./docs/index.md)
-- [開発環境、主要技術スタック、ビルド・CI・リリース手順](./docs/development.md)
+- [ドキュメント索引](./docs/index.md)
+- [開発環境とリリース](./docs/development.md)
