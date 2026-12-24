@@ -111,7 +111,7 @@ constructor(
                                 request: WebResourceRequest?,
                                 error: WebResourceError?,
                             ) {
-                                if (request?.url.toString() != MAIN_MENU_URL) {
+                                if (shouldFailFetch(request)) {
                                     fail(CampusSquareWebFetchFailure.NetworkUnavailable)
                                 }
                                 super.onReceivedError(view, request, error)
@@ -122,7 +122,7 @@ constructor(
                                 request: WebResourceRequest?,
                                 errorResponse: WebResourceResponse?,
                             ) {
-                                if (request?.url.toString() != MAIN_MENU_URL) {
+                                if (shouldFailFetch(request)) {
                                     errorResponse?.let {
                                         fail(CampusSquareWebFetchFailure.HttpError(it.statusCode))
                                     }
@@ -179,3 +179,7 @@ constructor(
             }
         }
 }
+
+// 画像やJavaScriptなどのsubresourceの失敗では、取得全体を失敗にしない
+private fun shouldFailFetch(request: WebResourceRequest?): Boolean =
+    request != null && request.isForMainFrame && request.url.toString() != MAIN_MENU_URL
